@@ -1,4 +1,6 @@
+import { useQuery } from "@tanstack/react-query";
 import { AdminShell } from "@/components/admin/AdminShell";
+import { getAdminCollection } from "@/lib/api";
 import { EntityManager, StatusBadge, type Column } from "@/components/admin/EntityManager";
 import { FileText } from "lucide-react";
 
@@ -13,14 +15,6 @@ type Scheme = {
   lastDate: string;
   status: "Published" | "Draft" | "Scheduled";
 };
-
-const rows: Scheme[] = [
-  { id: 1, code: "MOT-2026-01", name: "Swadesh Darshan 2.0 — Heritage Circuit", ministry: "Ministry of Tourism", eligibility: "State PSUs, DMOs", lastDate: "30 Sep 2026", status: "Published" },
-  { id: 2, code: "PRSD-26-03", name: "PRASHAD — Pilgrimage Rejuvenation", ministry: "Ministry of Tourism", eligibility: "Temple trusts, PSUs", lastDate: "15 Oct 2026", status: "Published" },
-  { id: 3, code: "DEK-26-11", name: "Dekho Apna Desh — Student Grant", ministry: "MoT + MoE", eligibility: "Universities, Schools", lastDate: "05 Aug 2026", status: "Scheduled" },
-  { id: 4, code: "NEC-2026", name: "North East Circuit Scheme", ministry: "MDoNER", eligibility: "NE state tourism boards", lastDate: "12 Sep 2026", status: "Published" },
-  { id: 5, code: "GS-CULT-26", name: "Cultural Heritage Preservation Grant", ministry: "Ministry of Culture", eligibility: "NGOs, Cultural Trusts", lastDate: "—", status: "Draft" },
-];
 
 const columns: Column<Scheme>[] = [
   {
@@ -45,9 +39,14 @@ const columns: Column<Scheme>[] = [
 function SchemesPage() {
   return (
     <AdminShell title="Government Schemes" breadcrumbs={[{ label: "Government Schemes" }]}>
-      <EntityManager<Scheme>
-        columns={columns}
-        data={rows}
+      {isLoading ? (
+        <p className="text-sm text-muted-foreground">Loading backend data...</p>
+      ) : isError ? (
+        <p className="text-sm text-destructive">Unable to load backend data.</p>
+      ) : (
+        <EntityManager<Scheme>
+          columns={columns}
+          data={rows}
         searchKeys={["name", "code", "ministry"]}
         tabs={[
           { label: "All", value: "all", count: rows.length },
@@ -57,6 +56,7 @@ function SchemesPage() {
         ]}
         primaryAction="New scheme"
       />
+        )}
     </AdminShell>
   );
 }

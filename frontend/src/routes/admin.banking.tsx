@@ -1,18 +1,12 @@
+import { useQuery } from "@tanstack/react-query";
 import { AdminShell } from "@/components/admin/AdminShell";
+import { getAdminCollection } from "@/lib/api";
 import { EntityManager, StatusBadge, type Column } from "@/components/admin/EntityManager";
 import { Building2 } from "lucide-react";
 
 export const Route = { component: BankingPage };
 
 type Partner = { id: number; bank: string; offer: string; discount: string; cards: string; emi: string; status: "Published" | "Scheduled" | "Draft" };
-
-const rows: Partner[] = [
-  { id: 1, bank: "HDFC Bank", offer: "10% off on international packages", discount: "Up to ₹8,000", cards: "Credit + Debit", emi: "3/6/12 months", status: "Published" },
-  { id: 2, bank: "SBI", offer: "₹1,500 cashback on domestic trips", discount: "Flat ₹1,500", cards: "Credit", emi: "3/6 months", status: "Published" },
-  { id: 3, bank: "ICICI Bank", offer: "Coral EMI on all packages", discount: "12% instant", cards: "Coral / Sapphiro", emi: "6/9/12 months", status: "Published" },
-  { id: 4, bank: "Axis Bank", offer: "Weekend flash sale for Vistara cards", discount: "8%", cards: "Vistara Signature", emi: "3 months", status: "Scheduled" },
-  { id: 5, bank: "Kotak", offer: "Student trip financing", discount: "0% interest", cards: "Kotak 811", emi: "12 months", status: "Draft" },
-];
 
 const columns: Column<Partner>[] = [
   { key: "bank", header: "Partner", render: (p) => (
@@ -30,7 +24,15 @@ const columns: Column<Partner>[] = [
 function BankingPage() {
   return (
     <AdminShell title="Banking Partners" breadcrumbs={[{ label: "Banking" }]}>
-      <EntityManager<Partner> columns={columns} data={rows} searchKeys={["bank", "offer"]} primaryAction="New partner" />
+      {isLoading ? (
+        <p className="text-sm text-muted-foreground">Loading backend data...</p>
+      ) : isError ? (
+        <p className="text-sm text-destructive">Unable to load backend data.</p>
+      ) : (
+        <EntityManager<Partner>
+          columns={columns}
+          data={rows} searchKeys={["bank", "offer"]} primaryAction="New partner" />
+        )}
     </AdminShell>
   );
 }

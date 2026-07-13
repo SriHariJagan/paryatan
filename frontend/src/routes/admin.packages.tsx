@@ -1,4 +1,6 @@
+import { useQuery } from "@tanstack/react-query";
 import { AdminShell } from "@/components/admin/AdminShell";
+import { getAdminCollection } from "@/lib/api";
 import { EntityManager, StatusBadge, type Column } from "@/components/admin/EntityManager";
 import { IndianRupee, Users2 } from "lucide-react";
 
@@ -16,17 +18,6 @@ type Package = {
   sold: number;
   status: "Published" | "Draft" | "Scheduled" | "Archived";
 };
-
-const rows: Package[] = [
-  { id: 1, code: "GT-DLX-05", title: "Golden Triangle Deluxe", region: "Delhi · Agra · Jaipur", duration: "5N/6D", price: 24800, discount: 12, seats: 60, sold: 48, status: "Published" },
-  { id: 2, code: "KL-BCK-06", title: "Kerala Backwaters Escape", region: "Kochi · Alleppey · Munnar", duration: "6N/7D", price: 32500, discount: 8, seats: 40, sold: 32, status: "Published" },
-  { id: 3, code: "LD-ADV-08", title: "Ladakh High Altitude Adventure", region: "Leh · Nubra · Pangong", duration: "8N/9D", price: 48500, discount: 15, seats: 24, sold: 21, status: "Published" },
-  { id: 4, code: "RJ-ROY-10", title: "Rajasthan Royal Circuit", region: "Jaipur · Jodhpur · Udaipur", duration: "10N/11D", price: 62000, discount: 10, seats: 30, sold: 12, status: "Scheduled" },
-  { id: 5, code: "VN-SPR-03", title: "Varanasi Spiritual Trail", region: "Varanasi · Sarnath", duration: "3N/4D", price: 14200, discount: 5, seats: 50, sold: 44, status: "Published" },
-  { id: 6, code: "NE-7SIS-12", title: "Seven Sisters — Northeast", region: "Assam · Meghalaya · Nagaland", duration: "12N/13D", price: 78500, discount: 18, seats: 20, sold: 4, status: "Draft" },
-  { id: 7, code: "GA-BCH-04", title: "Goa Coastal Escape", region: "North & South Goa", duration: "4N/5D", price: 18900, discount: 20, seats: 80, sold: 71, status: "Published" },
-  { id: 8, code: "HM-TRK-07", title: "Himalayan Trekking Trail", region: "Uttarakhand", duration: "7N/8D", price: 34500, discount: 0, seats: 25, sold: 18, status: "Archived" },
-];
 
 const columns: Column<Package>[] = [
   {
@@ -72,9 +63,14 @@ const columns: Column<Package>[] = [
 function PackagesPage() {
   return (
     <AdminShell title="Tour Packages" breadcrumbs={[{ label: "Packages" }]}>
-      <EntityManager<Package>
-        columns={columns}
-        data={rows}
+      {isLoading ? (
+        <p className="text-sm text-muted-foreground">Loading backend data...</p>
+      ) : isError ? (
+        <p className="text-sm text-destructive">Unable to load backend data.</p>
+      ) : (
+        <EntityManager<Package>
+          columns={columns}
+          data={rows}
         searchKeys={["title", "code", "region"]}
         tabs={[
           { label: "All", value: "all", count: rows.length },
@@ -85,6 +81,7 @@ function PackagesPage() {
         ]}
         primaryAction="New package"
       />
+        )}
     </AdminShell>
   );
 }

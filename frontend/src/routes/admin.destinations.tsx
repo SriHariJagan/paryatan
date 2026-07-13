@@ -1,4 +1,6 @@
+import { useQuery } from "@tanstack/react-query";
 import { AdminShell } from "@/components/admin/AdminShell";
+import { getAdminCollection } from "@/lib/api";
 import { EntityManager, StatusBadge, type Column } from "@/components/admin/EntityManager";
 import { MapPin, Star } from "lucide-react";
 
@@ -13,17 +15,6 @@ type Destination = {
   packages: number;
   status: "Published" | "Draft" | "Featured";
 };
-
-const rows: Destination[] = [
-  { id: 1, name: "Jaipur", state: "Rajasthan", category: "Heritage", rating: 4.8, packages: 32, status: "Featured" },
-  { id: 2, name: "Alleppey Backwaters", state: "Kerala", category: "Nature", rating: 4.9, packages: 18, status: "Published" },
-  { id: 3, name: "Leh–Ladakh", state: "Ladakh", category: "Adventure", rating: 4.9, packages: 24, status: "Featured" },
-  { id: 4, name: "Varanasi Ghats", state: "Uttar Pradesh", category: "Spiritual", rating: 4.7, packages: 14, status: "Published" },
-  { id: 5, name: "Hampi", state: "Karnataka", category: "Heritage", rating: 4.6, packages: 9, status: "Published" },
-  { id: 6, name: "Ziro Valley", state: "Arunachal Pradesh", category: "Culture", rating: 4.7, packages: 4, status: "Draft" },
-  { id: 7, name: "Rann of Kutch", state: "Gujarat", category: "Nature", rating: 4.8, packages: 11, status: "Published" },
-  { id: 8, name: "Andaman Islands", state: "Andaman", category: "Beach", rating: 4.8, packages: 21, status: "Featured" },
-];
 
 const columns: Column<Destination>[] = [
   {
@@ -54,9 +45,14 @@ const columns: Column<Destination>[] = [
 function DestinationsPage() {
   return (
     <AdminShell title="Destinations" breadcrumbs={[{ label: "Destinations" }]}>
-      <EntityManager<Destination>
-        columns={columns}
-        data={rows}
+      {isLoading ? (
+        <p className="text-sm text-muted-foreground">Loading backend data...</p>
+      ) : isError ? (
+        <p className="text-sm text-destructive">Unable to load backend data.</p>
+      ) : (
+        <EntityManager<Destination>
+          columns={columns}
+          data={rows}
         searchKeys={["name", "state", "category"]}
         tabs={[
           { label: "All", value: "all", count: rows.length },
@@ -67,6 +63,7 @@ function DestinationsPage() {
         ]}
         primaryAction="New destination"
       />
+        )}
     </AdminShell>
   );
 }

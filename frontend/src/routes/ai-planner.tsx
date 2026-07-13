@@ -1,4 +1,5 @@
 import { Link, useParams } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
 import {
   ArrowRight,
   Bot,
@@ -18,6 +19,7 @@ import destKerala from "@/assets/dest-kerala.jpg";
 import destLadakh from "@/assets/dest-ladakh.jpg";
 import destRaj from "@/assets/dest-rajasthan.jpg";
 import destHimalaya from "@/assets/dest-himalaya.jpg";
+import { getPackages, type PackageRecord } from "@/lib/api";
 
 export const Route = { component: AiPlannerLanding };
 
@@ -28,12 +30,7 @@ const BENEFITS = [
   { icon: Compass, t: "Hidden gems included", d: "Local temples, food walks and festivals — not just the obvious spots." },
 ];
 
-const SAMPLES = [
-  { img: destRaj, t: "Royal Rajasthan · 7D", tag: "Luxury · Family", price: "₹39,999" },
-  { img: destKerala, t: "Kerala Backwaters · 6D", tag: "Nature · Slow travel", price: "₹32,999" },
-  { img: destLadakh, t: "Ladakh Expedition · 8D", tag: "Adventure", price: "₹48,999" },
-  { img: destHimalaya, t: "Himachal Snow · 6D", tag: "Snow · Trek", price: "₹27,999" },
-];
+const sampleImages: Record<string, string> = { heroTaj, destKerala, destLadakh, destRaj, destHimalaya, destGoa: destRaj, destTemple: heroTaj, destHampi: destHimalaya };
 
 function AiPlannerLanding() {
   return (
@@ -125,19 +122,19 @@ function AiPlannerLanding() {
             </Button>
           </div>
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {SAMPLES.map((s) => (
-              <article key={s.t} className="surface-card hover-lift group overflow-hidden">
+            {samples.slice(0, 4).map((s: PackageRecord) => (
+              <article key={s.slug} className="surface-card hover-lift group overflow-hidden">
                 <div className="img-zoom relative aspect-[4/3]">
-                  <img src={s.img} alt={s.t} className="h-full w-full object-cover" loading="lazy" />
+                  <img src={sampleImages[s.image] ?? heroTaj} alt={s.title} className="h-full w-full object-cover" loading="lazy" />
                 </div>
                 <div className="p-5">
-                  <Badge variant="secondary" className="bg-royal-50 text-primary hover:bg-royal-50">{s.tag}</Badge>
-                  <h3 className="text-h4 mt-3">{s.t}</h3>
+                  <Badge variant="secondary" className="bg-royal-50 text-primary hover:bg-royal-50">{s.type}</Badge>
+                  <h3 className="text-h4 mt-3">{s.title}</h3>
                   <p className="mt-1 flex items-center gap-1 text-xs text-muted-foreground">
                     <MapPin className="h-3 w-3" /> AI-crafted itinerary
                   </p>
                   <div className="mt-4 flex items-center justify-between">
-                    <span className="font-display text-xl font-semibold">{s.price}</span>
+                    <span className="font-display text-xl font-semibold">Rs. {Number(s.price ?? 0).toLocaleString("en-IN")}</span>
                     <Button asChild variant="hero" size="sm">
                       <Link to="/ai-planner/preferences">Plan mine</Link>
                     </Button>

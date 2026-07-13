@@ -1,4 +1,5 @@
 import { Link, useParams } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
 import {
   Users,
   Plane,
@@ -20,6 +21,7 @@ import { StatusBadge } from "@/components/admin/EntityManager";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Progress } from "@/components/ui/progress";
+import { getAdminCollection } from "@/lib/api";
 
 export const Route = { component: AdminDashboard };
 
@@ -117,17 +119,17 @@ function AdminDashboard() {
             {recentBookings.map((b) => (
               <div key={b.id} className="flex items-center gap-3 py-3">
                 <Avatar className="h-9 w-9">
-                  <AvatarFallback className="bg-gradient-royal text-[11px] font-semibold text-primary-foreground">{b.initials}</AvatarFallback>
+                  <AvatarFallback className="bg-gradient-royal text-[11px] font-semibold text-primary-foreground">{b.initials ?? String(b.name ?? "PB").slice(0, 2).toUpperCase()}</AvatarFallback>
                 </Avatar>
                 <div className="min-w-0 flex-1">
                   <div className="truncate text-sm font-semibold text-foreground">{b.name}</div>
-                  <div className="truncate text-xs text-muted-foreground">{b.package} · {b.date}</div>
+                  <div className="truncate text-xs text-muted-foreground">{b.package ?? b.package_name ?? "Booking"} - {b.date ?? ""}</div>
                 </div>
                 <div className="hidden text-right sm:block">
-                  <div className="text-sm font-semibold text-foreground">{b.amount}</div>
-                  <div className="text-[11px] text-muted-foreground">{b.travellers} guests</div>
+                  <div className="text-sm font-semibold text-foreground">Rs. {Number(b.amount ?? 0).toLocaleString("en-IN")}</div>
+                  <div className="text-[11px] text-muted-foreground">{b.travellers ?? 0} guests</div>
                 </div>
-                <StatusBadge status={b.status} />
+                <StatusBadge status={b.status ?? "Pending"} />
               </div>
             ))}
           </div>
@@ -147,8 +149,8 @@ function AdminDashboard() {
                   <div className="text-[11px] text-muted-foreground">{d.state}</div>
                 </div>
                 <div className="text-right">
-                  <div className="text-sm font-semibold text-foreground">{d.bookings}</div>
-                  <div className="text-[11px] text-secondary">+{d.growth}%</div>
+                  <div className="text-sm font-semibold text-foreground">{d.bookings ?? d.packages ?? 0}</div>
+                  <div className="text-[11px] text-secondary">+{d.growth ?? 0}%</div>
                 </div>
               </li>
             ))}
@@ -229,18 +231,3 @@ function ProgramCard({ icon: Icon, title, value, caption, cta, to }: { icon: Rea
   );
 }
 
-const recentBookings = [
-  { id: 1, initials: "PR", name: "Priya Ranganathan", package: "Golden Triangle Deluxe", date: "12 Jul", amount: "₹64,800", travellers: 4, status: "Confirmed" },
-  { id: 2, initials: "AK", name: "Arjun Kapoor", package: "Kerala Backwaters — 6D", date: "12 Jul", amount: "₹42,200", travellers: 2, status: "Paid" },
-  { id: 3, initials: "SD", name: "Sana Desai", package: "Ladakh Adventure — 8D", date: "11 Jul", amount: "₹92,500", travellers: 3, status: "Pending" },
-  { id: 4, initials: "RM", name: "Rohan Mehta", package: "Varanasi Spiritual Trail", date: "11 Jul", amount: "₹28,900", travellers: 2, status: "Confirmed" },
-  { id: 5, initials: "IK", name: "Ishaan Khanna", package: "Rajasthan Royal — 10D", date: "10 Jul", amount: "₹1,18,000", travellers: 5, status: "Refunded" },
-];
-
-const topDestinations = [
-  { name: "Jaipur", state: "Rajasthan", bookings: 842, growth: 22 },
-  { name: "Alleppey", state: "Kerala", bookings: 738, growth: 14 },
-  { name: "Leh–Ladakh", state: "Ladakh", bookings: 612, growth: 31 },
-  { name: "Varanasi", state: "Uttar Pradesh", bookings: 588, growth: 9 },
-  { name: "Hampi", state: "Karnataka", bookings: 421, growth: 18 },
-];

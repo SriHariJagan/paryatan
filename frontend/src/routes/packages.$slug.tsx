@@ -1,4 +1,5 @@
 import { Link, useParams } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
 import {
   Bed,
   Bus,
@@ -26,6 +27,7 @@ import heroTaj from "@/assets/hero-taj.jpg";
 import destRaj from "@/assets/dest-rajasthan.jpg";
 import destHampi from "@/assets/heritage-hampi.jpg";
 import foodThali from "@/assets/food-thali.jpg";
+import { getPackage } from "@/lib/api";
 
 export const Route = { component: PackageDetails };
 
@@ -43,7 +45,13 @@ const ITINERARY = [
 
 function PackageDetails() {
   const { slug } = useParams();
-  const title = humanize(slug);
+  const packageSlug = slug ?? "";
+  const { data: pkg, isLoading, isError } = useQuery({
+    queryKey: ["package", packageSlug],
+    queryFn: () => getPackage(packageSlug),
+    enabled: Boolean(packageSlug),
+  });
+  const title = pkg?.title ?? humanize(packageSlug);
   return (
     <PageShell>
       <section className="relative isolate">
@@ -61,12 +69,14 @@ function PackageDetails() {
             <Badge className="mt-4 bg-accent text-accent-foreground hover:bg-accent">Best Seller</Badge>
             <h1 className="text-hero mt-3 text-primary-foreground">{title}</h1>
             <p className="mt-2 flex items-center gap-2 text-sm text-primary-foreground/85">
-              <Star className="h-4 w-4 fill-accent text-accent" /> 4.8 (2,341 reviews) · 5 days · Delhi · Agra · Jaipur
+              <Star className="h-4 w-4 fill-accent text-accent" /> {pkg?.rating ?? 0} rating � {pkg?.days ?? 0} days � {pkg?.cities ?? ""}
             </p>
           </div>
         </div>
       </section>
 
+      {isLoading && <p className="mx-auto max-w-7xl px-4 py-4 text-sm text-muted-foreground">Loading package from Supabase...</p>}
+      {isError && <p className="mx-auto max-w-7xl px-4 py-4 text-sm text-destructive">Unable to load package from Supabase.</p>}
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-[1fr_380px]">
           <div>
@@ -181,7 +191,7 @@ function PackageDetails() {
           <aside className="lg:sticky lg:top-24 lg:self-start">
             <div className="surface-card p-6">
               <p className="text-overline text-muted-foreground">Total price</p>
-              <p className="mt-1 font-display text-3xl font-semibold">₹24,999</p>
+              <p className="mt-1 font-display text-3xl font-semibold">Rs. {Number(pkg?.price ?? 0).toLocaleString("en-IN")}</p>
               <p className="text-xs text-muted-foreground">per person on twin sharing</p>
               <Separator className="my-4" />
               <Button asChild variant="hero" size="lg" className="w-full">

@@ -1,4 +1,5 @@
 import { Link, useParams } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
 import { Bookmark, ChevronRight, Clock, Facebook, Heart, Linkedin, Twitter } from "lucide-react";
 import { PageShell } from "@/components/site/PageShell";
 import { Badge } from "@/components/ui/badge";
@@ -7,6 +8,7 @@ import { Separator } from "@/components/ui/separator";
 import heroTaj from "@/assets/hero-taj.jpg";
 import destKerala from "@/assets/dest-kerala.jpg";
 import destVaranasi from "@/assets/dest-varanasi.jpg";
+import { getBlog } from "@/lib/api";
 
 export const Route = { component: BlogDetails };
 
@@ -25,10 +27,12 @@ function BlogDetails() {
         <img src={heroTaj} alt="" className="h-full w-full object-cover" />
       </div>
 
+      {isLoading && <p className="mx-auto max-w-7xl px-4 py-4 text-sm text-muted-foreground">Loading story from Supabase...</p>}
+      {isError && <p className="mx-auto max-w-7xl px-4 py-4 text-sm text-destructive">Unable to load story from Supabase.</p>}
       <article className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <nav className="flex items-center gap-1 text-xs text-muted-foreground">
           <Link to="/blogs" className="hover:text-primary">Journal</Link>
-          <ChevronRight className="h-3 w-3" /> Heritage
+          <ChevronRight className="h-3 w-3" /> {blog?.category ?? "Journal"}
         </nav>
 
         <div className="mt-4 grid gap-12 lg:grid-cols-[220px_1fr_240px]">
@@ -46,11 +50,11 @@ function BlogDetails() {
 
           {/* Body */}
           <div>
-            <Badge className="bg-royal-50 text-primary hover:bg-royal-50">Heritage</Badge>
-            <h1 className="text-hero mt-4">Sunrise at the Taj: a photographer's field notes</h1>
+            <Badge className="bg-royal-50 text-primary hover:bg-royal-50">{blog?.category ?? "Travel"}</Badge>
+            <h1 className="text-hero mt-4">{blog?.title ?? "Loading story"}</h1>
             <div className="mt-4 flex items-center gap-4 text-sm text-muted-foreground">
               <span>By Kabir Menon</span>
-              <span className="flex items-center gap-1"><Clock className="h-4 w-4" /> 8 min read</span>
+              <span className="flex items-center gap-1"><Clock className="h-4 w-4" /> {blog?.read ?? 0} min read</span>
               <span>10 July 2026</span>
             </div>
 

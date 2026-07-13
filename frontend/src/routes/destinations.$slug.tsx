@@ -1,4 +1,5 @@
 import { Link, useParams } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
 import {
   Bus,
   Calendar,
@@ -30,6 +31,7 @@ import destKerala from "@/assets/dest-kerala.jpg";
 import destVaranasi from "@/assets/dest-varanasi.jpg";
 import destHampi from "@/assets/heritage-hampi.jpg";
 import foodThali from "@/assets/food-thali.jpg";
+import { getDestination } from "@/lib/api";
 
 export const Route = { component: DestinationDetailsPage };
 
@@ -39,7 +41,13 @@ function cap(s: string) {
 
 function DestinationDetailsPage() {
   const { slug } = useParams();
-  const title = cap(slug);
+  const destinationSlug = slug ?? "";
+  const { data: destination, isLoading, isError } = useQuery({
+    queryKey: ["destination", destinationSlug],
+    queryFn: () => getDestination(destinationSlug),
+    enabled: Boolean(destinationSlug),
+  });
+  const title = destination?.title ?? cap(destinationSlug);
 
   return (
     <PageShell>
@@ -72,6 +80,8 @@ function DestinationDetailsPage() {
       </section>
 
       {/* Header block */}
+      {isLoading && <p className="mx-auto max-w-7xl px-4 py-4 text-sm text-muted-foreground">Loading destination from Supabase...</p>}
+      {isError && <p className="mx-auto max-w-7xl px-4 py-4 text-sm text-destructive">Unable to load destination from Supabase.</p>}
       <section className="mx-auto max-w-7xl px-4 pt-10 sm:px-6 lg:px-8">
         <nav className="flex flex-wrap items-center gap-1 text-xs text-muted-foreground">
           <Link to="/" className="hover:text-primary">Home</Link>
@@ -90,10 +100,10 @@ function DestinationDetailsPage() {
                 </Badge>
                 <h1 className="text-hero">{title}</h1>
                 <p className="mt-3 flex items-center gap-2 text-sm text-muted-foreground">
-                  <MapPin className="h-4 w-4" /> Uttar Pradesh, North India
+                  <MapPin className="h-4 w-4" /> {destination?.state ?? ""}, {destination?.region ?? ""}
                   <span className="mx-1">·</span>
                   <Star className="h-4 w-4 fill-accent text-accent" />
-                  <span className="font-semibold text-foreground">4.8</span> (12,430 reviews)
+                  <span className="font-semibold text-foreground">{destination?.rating ?? 0}</span> rating
                 </p>
               </div>
               <div className="flex shrink-0 gap-2">

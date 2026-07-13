@@ -1,47 +1,21 @@
 import cors from "cors";
 import express from "express";
+import "dotenv/config";
+import {
+  getAdminCollection,
+  getBlogBySlug,
+  getBlogs,
+  getDestinationBySlug,
+  getDestinations,
+  getPackageBySlug,
+  getPackages,
+} from "./repositories.js";
 
 const app = express();
 const port = Number(process.env.PORT ?? 4000);
 
 app.use(cors());
 app.use(express.json());
-
-const requirements = {
-  features: [
-    "Online Guide & Training Center",
-    "Tourist Place Information",
-    "Government Tourism Offers",
-    "Student Tourism Packages",
-    "Sports Tourism",
-    "Interactive Animations for Training",
-    "European Games & Culture Awareness",
-    "Temple & Religious History",
-    "Culture & Heritage Information",
-    "Travel Connectivity Details",
-    "Global Presentation/Promotion",
-    "Famous Local Food Guide",
-    "Trust & Awareness Building",
-    "Banking Partner Package Offers",
-    "Tour Package Booking & Management",
-  ],
-  priorities: [
-    "Application and Web Designing",
-    "YouTube Channel for Yoga Classes & Guide Training",
-    "Bharat Bharti Membership",
-    "Convert Bharat Bharti Members to Paryatan Bharti Members",
-    "Tie-up with Gram Devta Temples & Dharamshalas",
-    "Banking Group Integration",
-    "Yoga Center Integration",
-    "Resort & Hotel Partnerships",
-    "Temple Donation through Bharat Bharti Members",
-  ],
-  operations: [
-    "Bharati Domain Name Registration",
-    "Create 20 Official PBT Email IDs",
-    "Check & Purchase Domain Name ASAP",
-  ],
-};
 
 const routes = [
   "/about",
@@ -88,10 +62,6 @@ app.get("/api/health", (_req, res) => {
   res.json({ ok: true, service: "paryatanbharati-backend" });
 });
 
-app.get("/api/requirements", (_req, res) => {
-  res.json(requirements);
-});
-
 app.get("/api/routes", (_req, res) => {
   res.json({
     count: routes.length,
@@ -103,6 +73,78 @@ app.get("/api/routes", (_req, res) => {
   });
 });
 
+function handleError(res, error) {
+  console.error(error);
+  res.status(500).json({
+    message: "Database request failed",
+    detail: error.message,
+  });
+}
+
+app.get("/api/packages", async (_req, res) => {
+  try {
+    res.json(await getPackages());
+  } catch (error) {
+    handleError(res, error);
+  }
+});
+
+app.get("/api/packages/:slug", async (req, res) => {
+  try {
+    const item = await getPackageBySlug(req.params.slug);
+    if (!item) return res.status(404).json({ message: "Package not found" });
+    res.json(item);
+  } catch (error) {
+    handleError(res, error);
+  }
+});
+
+app.get("/api/destinations", async (_req, res) => {
+  try {
+    res.json(await getDestinations());
+  } catch (error) {
+    handleError(res, error);
+  }
+});
+
+app.get("/api/destinations/:slug", async (req, res) => {
+  try {
+    const item = await getDestinationBySlug(req.params.slug);
+    if (!item) return res.status(404).json({ message: "Destination not found" });
+    res.json(item);
+  } catch (error) {
+    handleError(res, error);
+  }
+});
+
+app.get("/api/blogs", async (_req, res) => {
+  try {
+    res.json(await getBlogs());
+  } catch (error) {
+    handleError(res, error);
+  }
+});
+
+app.get("/api/blogs/:slug", async (req, res) => {
+  try {
+    const item = await getBlogBySlug(req.params.slug);
+    if (!item) return res.status(404).json({ message: "Blog not found" });
+    res.json(item);
+  } catch (error) {
+    handleError(res, error);
+  }
+});
+
+app.get("/api/admin/:collection", async (req, res) => {
+  try {
+    const collection = await getAdminCollection(req.params.collection);
+    if (!collection) return res.status(404).json({ message: "Collection not found" });
+    res.json(collection);
+  } catch (error) {
+    handleError(res, error);
+  }
+});
+
 app.get("/api/pages/*path", (req, res) => {
   const path = `/${(req.params.path ?? []).join("/")}`.replace(/\/+$/, "") || "/";
   res.json({
@@ -112,7 +154,6 @@ app.get("/api/pages/*path", (req, res) => {
       .filter(Boolean)
       .map((part) => part.replace(/-/g, " "))
       .join(" / ") || "Home",
-    requirements,
   });
 });
 

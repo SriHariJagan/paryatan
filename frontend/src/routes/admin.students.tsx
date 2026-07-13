@@ -1,4 +1,6 @@
+import { useQuery } from "@tanstack/react-query";
 import { AdminShell } from "@/components/admin/AdminShell";
+import { getAdminCollection } from "@/lib/api";
 import { EntityManager, StatusBadge, type Column } from "@/components/admin/EntityManager";
 import { GraduationCap } from "lucide-react";
 
@@ -14,14 +16,6 @@ type Program = {
   discount: number;
   status: "Published" | "Draft" | "Scheduled";
 };
-
-const rows: Program[] = [
-  { id: 1, title: "IIT Delhi — Heritage Exchange", institute: "IIT Delhi", ageGroup: "18–22", capacity: 120, enrolled: 96, discount: 35, status: "Published" },
-  { id: 2, title: "DPS Bangalore — Kerala Nature Trip", institute: "DPS Bangalore", ageGroup: "14–17", capacity: 80, enrolled: 72, discount: 40, status: "Published" },
-  { id: 3, title: "JNU — Northeast Cultural Immersion", institute: "JNU", ageGroup: "18–24", capacity: 60, enrolled: 41, discount: 30, status: "Published" },
-  { id: 4, title: "Kendriya Vidyalaya — Rajasthan Heritage", institute: "KV Region 3", ageGroup: "12–16", capacity: 200, enrolled: 122, discount: 45, status: "Scheduled" },
-  { id: 5, title: "IIM Ahmedabad — Adventure Ladakh", institute: "IIM Ahmedabad", ageGroup: "22–28", capacity: 30, enrolled: 4, discount: 20, status: "Draft" },
-];
 
 const columns: Column<Program>[] = [
   {
@@ -57,13 +51,19 @@ const columns: Column<Program>[] = [
 function StudentsPage() {
   return (
     <AdminShell title="Student Tourism" breadcrumbs={[{ label: "Student Tourism" }]}>
-      <EntityManager<Program>
-        columns={columns}
-        data={rows}
+      {isLoading ? (
+        <p className="text-sm text-muted-foreground">Loading backend data...</p>
+      ) : isError ? (
+        <p className="text-sm text-destructive">Unable to load backend data.</p>
+      ) : (
+        <EntityManager<Program>
+          columns={columns}
+          data={rows}
         searchKeys={["title", "institute"]}
         tabs={[{ label: "All", value: "all", count: rows.length }, { label: "Live", value: "l", count: 3 }, { label: "Scheduled", value: "s", count: 1 }, { label: "Drafts", value: "d", count: 1 }]}
         primaryAction="New program"
       />
+        )}
     </AdminShell>
   );
 }

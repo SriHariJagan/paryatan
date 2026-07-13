@@ -1,4 +1,5 @@
 import { Link, useParams } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
 import { CalendarDays, Heart, MapPin, Star, Users } from "lucide-react";
 import { PageShell } from "@/components/site/PageShell";
 import { PageHero } from "@/components/site/PageHero";
@@ -15,21 +16,20 @@ import destHimalaya from "@/assets/dest-himalaya.jpg";
 import destTemple from "@/assets/dest-temple.jpg";
 import destHampi from "@/assets/heritage-hampi.jpg";
 import heroTaj from "@/assets/hero-taj.jpg";
+import { getPackages, type PackageRecord } from "@/lib/api";
 
 export const Route = { component: PackagesPage };
 
-const PACKAGES = [
-  { slug: "golden-triangle", title: "Golden Triangle Classic", cities: "Delhi · Agra · Jaipur", days: 5, price: 24999, mrp: 32000, type: "Heritage", rating: 4.8, image: heroTaj },
-  { slug: "kerala-backwaters", title: "Kerala Backwaters & Beaches", cities: "Kochi · Alleppey · Kovalam", days: 6, price: 32999, mrp: 42000, type: "Family", rating: 4.9, image: destKerala },
-  { slug: "ladakh-expedition", title: "Ladakh High-Altitude Expedition", cities: "Leh · Nubra · Pangong", days: 8, price: 48999, mrp: 58000, type: "Adventure", rating: 4.9, image: destLadakh },
-  { slug: "royal-rajasthan", title: "Royal Rajasthan Circuit", cities: "Jaipur · Jodhpur · Udaipur", days: 7, price: 39999, mrp: 51000, type: "Luxury", rating: 4.8, image: destRaj },
-  { slug: "goa-getaway", title: "Goa Weekend Getaway", cities: "North & South Goa", days: 4, price: 15999, mrp: 21000, type: "Family", rating: 4.6, image: destGoa },
-  { slug: "himachal-hills", title: "Himachal Snow & Pine", cities: "Shimla · Manali · Kasol", days: 6, price: 27999, mrp: 34000, type: "Adventure", rating: 4.7, image: destHimalaya },
-  { slug: "temple-trail", title: "South India Temple Trail", cities: "Madurai · Rameshwaram · Kanyakumari", days: 5, price: 22999, mrp: 28000, type: "Religious", rating: 4.7, image: destTemple },
-  { slug: "hampi-heritage", title: "Hampi Heritage Weekend", cities: "Hampi · Badami", days: 3, price: 12999, mrp: 16000, type: "Student", rating: 4.6, image: destHampi },
-];
-
-
+const packageImages: Record<string, string> = {
+  heroTaj,
+  destKerala,
+  destLadakh,
+  destRaj,
+  destGoa,
+  destHimalaya,
+  destTemple,
+  destHampi,
+};
 
 function PackagesPage() {
   return (
@@ -59,14 +59,20 @@ function PackagesPage() {
           <div>
             <div className="flex items-center justify-between pb-4">
               <p className="text-sm text-muted-foreground">
-                <span className="font-semibold text-foreground">{PACKAGES.length}</span> packages · Sorted by relevance
+                <span className="font-semibold text-foreground">{packages.length}</span> packages · Sorted by relevance
               </p>
             </div>
-            <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-              {PACKAGES.map((p) => (
-                <PackageCard key={p.slug} p={p} />
-              ))}
-            </div>
+            {isLoading ? (
+              <p className="text-sm text-muted-foreground">Loading packages...</p>
+            ) : isError ? (
+              <p className="text-sm text-destructive">Unable to load packages from backend.</p>
+            ) : (
+              <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+                {packages.map((p) => (
+                  <PackageCard key={p.slug} p={p} />
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -87,14 +93,12 @@ function FilterGroup({ title, options }: { title: string; options: string[] }) {
   );
 }
 
-type Pkg = (typeof PACKAGES)[number];
-
 function PackageCard({ p }: { p: Pkg }) {
   const off = Math.round(((p.mrp - p.price) / p.mrp) * 100);
   return (
     <article className="surface-card hover-lift group overflow-hidden">
       <div className="img-zoom relative aspect-[4/3]">
-        <img src={p.image} alt={p.title} className="h-full w-full object-cover" loading="lazy" />
+        <img src={image} alt={p.title} className="h-full w-full object-cover" loading="lazy" />
         <Badge className="absolute left-3 top-3 bg-accent text-accent-foreground hover:bg-accent">
           {off}% off
         </Badge>

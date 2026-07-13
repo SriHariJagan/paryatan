@@ -1,19 +1,12 @@
+import { useQuery } from "@tanstack/react-query";
 import { AdminShell } from "@/components/admin/AdminShell";
+import { getAdminCollection } from "@/lib/api";
 import { EntityManager, StatusBadge, type Column } from "@/components/admin/EntityManager";
 import { UtensilsCrossed, Star } from "lucide-react";
 
 export const Route = { component: FoodPage };
 
 type Dish = { id: number; name: string; cuisine: string; city: string; restaurant: string; rating: number; status: "Published" | "Draft" | "Featured" };
-
-const rows: Dish[] = [
-  { id: 1, name: "Rogan Josh Thali", cuisine: "Kashmiri", city: "Srinagar", restaurant: "Ahdoos", rating: 4.8, status: "Featured" },
-  { id: 2, name: "Sadhya", cuisine: "Kerala", city: "Thrissur", restaurant: "Pathayam", rating: 4.9, status: "Published" },
-  { id: 3, name: "Litti Chokha", cuisine: "Bihari", city: "Patna", restaurant: "Bihar Da Dhaba", rating: 4.6, status: "Published" },
-  { id: 4, name: "Dal Baati Churma", cuisine: "Rajasthani", city: "Jodhpur", restaurant: "Chokhi Dhani", rating: 4.7, status: "Featured" },
-  { id: 5, name: "Momos & Thukpa", cuisine: "Tibetan", city: "Leh", restaurant: "Bon Appétit", rating: 4.5, status: "Published" },
-  { id: 6, name: "Puchka", cuisine: "Bengali", city: "Kolkata", restaurant: "Vivekananda Park", rating: 4.8, status: "Draft" },
-];
 
 const columns: Column<Dish>[] = [
   { key: "name", header: "Dish", render: (d) => (
@@ -30,7 +23,15 @@ const columns: Column<Dish>[] = [
 function FoodPage() {
   return (
     <AdminShell title="Local Food Guide" breadcrumbs={[{ label: "Food Guide" }]}>
-      <EntityManager<Dish> columns={columns} data={rows} searchKeys={["name", "city", "cuisine", "restaurant"]} primaryAction="New entry" />
+      {isLoading ? (
+        <p className="text-sm text-muted-foreground">Loading backend data...</p>
+      ) : isError ? (
+        <p className="text-sm text-destructive">Unable to load backend data.</p>
+      ) : (
+        <EntityManager<Dish>
+          columns={columns}
+          data={rows} searchKeys={["name", "city", "cuisine", "restaurant"]} primaryAction="New entry" />
+        )}
     </AdminShell>
   );
 }

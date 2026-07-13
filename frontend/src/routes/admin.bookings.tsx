@@ -1,4 +1,6 @@
+import { useQuery } from "@tanstack/react-query";
 import { AdminShell } from "@/components/admin/AdminShell";
+import { getAdminCollection } from "@/lib/api";
 import { EntityManager, StatusBadge, type Column } from "@/components/admin/EntityManager";
 import { IndianRupee } from "lucide-react";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -16,16 +18,6 @@ type Booking = {
   travelDate: string;
   guide: string;
 };
-
-const rows: Booking[] = [
-  { id: "PBK-24019", tourist: "Priya Ranganathan", initials: "PR", packageName: "Golden Triangle Deluxe", amount: 64800, status: "Confirmed", payment: "Paid", travelDate: "22 Jul 2026", guide: "Meera I." },
-  { id: "PBK-24020", tourist: "Arjun Kapoor", initials: "AK", packageName: "Kerala Backwaters — 6D", amount: 42200, status: "Confirmed", payment: "Paid", travelDate: "01 Aug 2026", guide: "Meera I." },
-  { id: "PBK-24021", tourist: "Sana Desai", initials: "SD", packageName: "Ladakh Adventure — 8D", amount: 92500, status: "Pending", payment: "Pending", travelDate: "12 Aug 2026", guide: "Vikram S." },
-  { id: "PBK-24022", tourist: "Rohan Mehta", initials: "RM", packageName: "Varanasi Spiritual Trail", amount: 28900, status: "Confirmed", payment: "Paid", travelDate: "18 Jul 2026", guide: "Ravi K." },
-  { id: "PBK-24023", tourist: "Ishaan Khanna", initials: "IK", packageName: "Rajasthan Royal — 10D", amount: 118000, status: "Refunded", payment: "Failed", travelDate: "29 Jul 2026", guide: "—" },
-  { id: "PBK-24024", tourist: "Neha Bhatia", initials: "NB", packageName: "Goa Coastal Escape", amount: 21500, status: "Confirmed", payment: "Paid", travelDate: "05 Aug 2026", guide: "Alex D." },
-  { id: "PBK-24025", tourist: "Aditya Rao", initials: "AR", packageName: "Hampi Heritage Walk", amount: 15600, status: "Cancelled", payment: "Refunded" as never, travelDate: "10 Aug 2026", guide: "—" },
-];
 
 const columns: Column<Booking>[] = [
   { key: "id", header: "Booking ID", render: (b) => <span className="font-mono text-[12px] font-semibold text-primary">{b.id}</span> },
@@ -50,9 +42,14 @@ const columns: Column<Booking>[] = [
 function BookingsPage() {
   return (
     <AdminShell title="Bookings" breadcrumbs={[{ label: "Bookings" }]}>
-      <EntityManager<Booking>
-        columns={columns}
-        data={rows}
+      {isLoading ? (
+        <p className="text-sm text-muted-foreground">Loading backend data...</p>
+      ) : isError ? (
+        <p className="text-sm text-destructive">Unable to load backend data.</p>
+      ) : (
+        <EntityManager<Booking>
+          columns={columns}
+          data={rows}
         searchKeys={["id", "tourist", "packageName"]}
         tabs={[
           { label: "All", value: "all", count: rows.length },
@@ -63,6 +60,7 @@ function BookingsPage() {
         ]}
         primaryAction="New booking"
       />
+        )}
     </AdminShell>
   );
 }

@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { Link, useParams } from "react-router-dom";
 import { Filter, Grid3x3, Heart, Map, MapPin, Search, SlidersHorizontal, Star } from "lucide-react";
 import { PageShell } from "@/components/site/PageShell";
@@ -21,6 +22,7 @@ import destHimalaya from "@/assets/dest-himalaya.jpg";
 import destTemple from "@/assets/dest-temple.jpg";
 import destHampi from "@/assets/heritage-hampi.jpg";
 import heroTaj from "@/assets/hero-taj.jpg";
+import { getDestinations, type DestinationRecord } from "@/lib/api";
 
 export const Route = { component: DestinationsPage };
 
@@ -39,30 +41,17 @@ const CATEGORIES = [
 const REGIONS = ["North", "South", "East", "West", "Central", "North-East"];
 const BUDGETS = ["Under ₹10k", "₹10k–₹25k", "₹25k–₹60k", "₹60k+"];
 
-type Dest = {
-  slug: string;
-  title: string;
-  state: string;
-  category: string;
-  region: string;
-  season: string;
-  duration: string;
-  rating: number;
-  image: string;
-  blurb: string;
+const destinationImages: Record<string, string> = {
+  heroTaj,
+  destKerala,
+  destLadakh,
+  destRaj,
+  destVaranasi,
+  destGoa,
+  destHimalaya,
+  destTemple,
+  destHampi,
 };
-
-const DESTINATIONS: Dest[] = [
-  { slug: "agra", title: "Agra & the Taj", state: "Uttar Pradesh", category: "Heritage", region: "North", season: "Oct – Mar", duration: "2–3 days", rating: 4.8, image: heroTaj, blurb: "Symbol of eternal love and Mughal grandeur." },
-  { slug: "kerala", title: "Kerala Backwaters", state: "Kerala", category: "Coastal", region: "South", season: "Sep – Mar", duration: "5–7 days", rating: 4.9, image: destKerala, blurb: "Palm-fringed waterways and houseboat sunsets." },
-  { slug: "ladakh", title: "Ladakh", state: "Ladakh", category: "Adventure", region: "North", season: "Jun – Sep", duration: "7–10 days", rating: 4.9, image: destLadakh, blurb: "High-altitude monasteries and moonscape valleys." },
-  { slug: "rajasthan", title: "Royal Rajasthan", state: "Rajasthan", category: "Heritage", region: "West", season: "Oct – Mar", duration: "6–8 days", rating: 4.7, image: destRaj, blurb: "Palaces, forts and desert folk traditions." },
-  { slug: "varanasi", title: "Varanasi", state: "Uttar Pradesh", category: "Religious", region: "North", season: "Oct – Mar", duration: "2–3 days", rating: 4.8, image: destVaranasi, blurb: "Ancient ghats along the sacred Ganga." },
-  { slug: "goa", title: "Goa Beaches", state: "Goa", category: "Coastal", region: "West", season: "Nov – Feb", duration: "3–5 days", rating: 4.6, image: destGoa, blurb: "Sun, sand and Portuguese heritage lanes." },
-  { slug: "himalayas", title: "Himachal Circuit", state: "Himachal Pradesh", category: "Hill", region: "North", season: "Mar – Jun", duration: "5–7 days", rating: 4.8, image: destHimalaya, blurb: "Pine forests, apple orchards and snow peaks." },
-  { slug: "temples", title: "Southern Temples", state: "Tamil Nadu", category: "Religious", region: "South", season: "Oct – Feb", duration: "4–6 days", rating: 4.7, image: destTemple, blurb: "Dravidian architecture and living rituals." },
-  { slug: "hampi", title: "Hampi Ruins", state: "Karnataka", category: "Heritage", region: "South", season: "Oct – Feb", duration: "2–3 days", rating: 4.7, image: destHampi, blurb: "Vijayanagara empire carved into boulders." },
-];
 
 function DestinationsPage() {
   const [q, setQ] = useState("");
@@ -72,7 +61,7 @@ function DestinationsPage() {
 
   const filtered = useMemo(
     () =>
-      DESTINATIONS.filter((d) => {
+      destinations.filter((d) => {
         const matchesQ =
           !q ||
           d.title.toLowerCase().includes(q.toLowerCase()) ||
@@ -81,7 +70,7 @@ function DestinationsPage() {
         const matchesRegion = region.length === 0 || region.includes(d.region);
         return matchesQ && matchesCat && matchesRegion;
       }),
-    [q, category, region],
+    [destinations, q, category, region],
   );
 
   return (
@@ -188,7 +177,11 @@ function DestinationsPage() {
               </div>
             </div>
 
-            {view === "map" ? (
+            {isLoading ? (
+              <p className="text-sm text-muted-foreground">Loading destinations...</p>
+            ) : isError ? (
+              <p className="text-sm text-destructive">Unable to load destinations from backend.</p>
+            ) : view === "map" ? (
               <div className="surface-card grid aspect-[16/10] place-items-center bg-sand-deep text-muted-foreground">
                 <div className="text-center">
                   <Map className="mx-auto mb-2 h-8 w-8" />
@@ -249,7 +242,7 @@ function DestCard({ d }: { d: Dest }) {
   return (
     <article className="surface-card hover-lift group flex flex-col overflow-hidden">
       <div className="img-zoom relative aspect-[4/3]">
-        <img src={d.image} alt={d.title} className="h-full w-full object-cover" loading="lazy" />
+        <img src={image} alt={d.title} className="h-full w-full object-cover" loading="lazy" />
         <button
           aria-label="Save"
           className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-background/90 text-foreground shadow-sm backdrop-blur transition-colors hover:text-accent"

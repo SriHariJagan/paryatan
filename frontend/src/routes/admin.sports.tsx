@@ -1,18 +1,12 @@
+import { useQuery } from "@tanstack/react-query";
 import { AdminShell } from "@/components/admin/AdminShell";
+import { getAdminCollection } from "@/lib/api";
 import { EntityManager, StatusBadge, type Column } from "@/components/admin/EntityManager";
 import { Trophy } from "lucide-react";
 
 export const Route = { component: SportsPage };
 
 type Event = { id: number; name: string; sport: string; state: string; venue: string; date: string; status: "Published" | "Scheduled" | "Draft" };
-
-const rows: Event[] = [
-  { id: 1, name: "Khelo India Youth Games", sport: "Multi-sport", state: "Tamil Nadu", venue: "JLN Stadium, Chennai", date: "12–20 Aug 2026", status: "Published" },
-  { id: 2, name: "Ladakh Ice Hockey Championship", sport: "Ice Hockey", state: "Ladakh", venue: "Karzoo Ice Rink, Leh", date: "05–10 Jan 2027", status: "Scheduled" },
-  { id: 3, name: "Kerala Snake Boat Race", sport: "Rowing", state: "Kerala", venue: "Punnamada Lake", date: "10 Aug 2026", status: "Published" },
-  { id: 4, name: "Rann Utsav Marathon", sport: "Marathon", state: "Gujarat", venue: "White Rann, Kutch", date: "18 Dec 2026", status: "Published" },
-  { id: 5, name: "Himalayan MTB Rally", sport: "Cycling", state: "Uttarakhand", venue: "Manali → Leh", date: "01–14 Sep 2026", status: "Draft" },
-];
 
 const columns: Column<Event>[] = [
   {
@@ -33,7 +27,15 @@ const columns: Column<Event>[] = [
 function SportsPage() {
   return (
     <AdminShell title="Sports Tourism" breadcrumbs={[{ label: "Sports Tourism" }]}>
-      <EntityManager<Event> columns={columns} data={rows} searchKeys={["name", "state", "venue", "sport"]} primaryAction="New event" />
+      {isLoading ? (
+        <p className="text-sm text-muted-foreground">Loading backend data...</p>
+      ) : isError ? (
+        <p className="text-sm text-destructive">Unable to load backend data.</p>
+      ) : (
+        <EntityManager<Event>
+          columns={columns}
+          data={rows} searchKeys={["name", "state", "venue", "sport"]} primaryAction="New event" />
+        )}
     </AdminShell>
   );
 }
