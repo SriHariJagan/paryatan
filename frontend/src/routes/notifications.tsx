@@ -1,4 +1,3 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { AlertTriangle, Bell, CheckCheck, CreditCard, Flag, Info, Sparkles, Tag } from "lucide-react";
 import { PageShell } from "@/components/site/PageShell";
 import { PageHero } from "@/components/site/PageHero";
@@ -6,10 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
-export const Route = createFileRoute("/notifications")({
-  head: () => ({ meta: [{ title: "Notifications · Paryatan Bharati" }] }),
-  component: NotificationsPage,
-});
+export const Route = { component: NotificationsPage };
 
 type N = { icon: any; tone: string; title: string; body: string; time: string; unread?: boolean };
 const items: N[] = [

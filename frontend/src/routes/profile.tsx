@@ -1,4 +1,3 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { Award, Bell, Camera, CreditCard, Heart, MapPin, Settings, Sparkles, User } from "lucide-react";
 import { PageShell } from "@/components/site/PageShell";
 import { Badge } from "@/components/ui/badge";
@@ -9,10 +8,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import destKerala from "@/assets/dest-kerala.jpg";
 import destLadakh from "@/assets/dest-ladakh.jpg";
 
-export const Route = createFileRoute("/profile")({
-  head: () => ({ meta: [{ title: "Profile · Paryatan Bharati" }] }),
-  component: ProfilePage,
-});
+export const Route = { component: ProfilePage };
 
 function ProfilePage() {
   return (

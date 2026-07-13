@@ -1,4 +1,3 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { CalendarDays, CheckCircle2, Clock, Download, MapPin, XCircle } from "lucide-react";
 import { PageShell } from "@/components/site/PageShell";
 import { PageHero } from "@/components/site/PageHero";
@@ -9,10 +8,7 @@ import destKerala from "@/assets/dest-kerala.jpg";
 import destLadakh from "@/assets/dest-ladakh.jpg";
 import destRaj from "@/assets/dest-rajasthan.jpg";
 
-export const Route = createFileRoute("/bookings")({
-  head: () => ({ meta: [{ title: "Booking history · Paryatan Bharati" }] }),
-  component: BookingsPage,
-});
+export const Route = { component: BookingsPage };
 
 type Status = "confirmed" | "completed" | "cancelled";
 const bookings: { img: string; t: string; where: string; date: string; id: string; amount: string; status: Status }[] = [

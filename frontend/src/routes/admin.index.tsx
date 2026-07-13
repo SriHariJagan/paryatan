@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { Link, useParams } from "react-router-dom";
 import {
   Users,
   Plane,
@@ -21,9 +21,7 @@ import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Progress } from "@/components/ui/progress";
 
-export const Route = createFileRoute("/admin/")({
-  component: AdminDashboard,
-});
+export const Route = { component: AdminDashboard };
 
 const revenueSeries = [42, 58, 51, 66, 71, 63, 79, 85, 74, 92, 88, 104];
 const bookingsSeries = [180, 210, 195, 240, 260, 235, 300, 320, 285, 360, 350, 410];

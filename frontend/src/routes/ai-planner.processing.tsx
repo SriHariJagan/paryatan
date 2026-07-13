@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useNavigate } from "react-router-dom";
 import { Check, CloudSun, MapPin, Route as RouteIcon, Sparkles, UtensilsCrossed, Wallet } from "lucide-react";
 import { PageShell } from "@/components/site/PageShell";
 import { Progress } from "@/components/ui/progress";
@@ -8,10 +8,7 @@ import destLadakh from "@/assets/dest-ladakh.jpg";
 import destRaj from "@/assets/dest-rajasthan.jpg";
 import destHimalaya from "@/assets/dest-himalaya.jpg";
 
-export const Route = createFileRoute("/ai-planner/processing")({
-  head: () => ({ meta: [{ title: "Crafting your trip · AI Planner" }] }),
-  component: Processing,
-});
+export const Route = { component: Processing };
 
 const STEPS = [
   { icon: MapPin, label: "Finding hidden gems in your regions…" },

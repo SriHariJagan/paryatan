@@ -1,11 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { EntityManager, StatusBadge, type Column } from "@/components/admin/EntityManager";
 import { GraduationCap } from "lucide-react";
 
-export const Route = createFileRoute("/admin/students")({
-  component: StudentsPage,
-});
+export const Route = { component: StudentsPage };
 
 type Program = {
   id: number;

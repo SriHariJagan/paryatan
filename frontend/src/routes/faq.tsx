@@ -1,4 +1,3 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Search } from "lucide-react";
 import { PageShell } from "@/components/site/PageShell";
@@ -11,15 +10,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 
-export const Route = createFileRoute("/faq")({
-  head: () => ({
-    meta: [
-      { title: "FAQ · Paryatan Bharati" },
-      { name: "description", content: "Answers about bookings, payments, government schemes, student tourism and travel support." },
-    ],
-  }),
-  component: FaqPage,
-});
+export const Route = { component: FaqPage };
 
 const CATS = [
   {

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { Link, useParams } from "react-router-dom";
 import { AlertTriangle, ArrowLeft, CheckCircle2, IndianRupee, Info } from "lucide-react";
 import { PageShell } from "@/components/site/PageShell";
 import { PageHero } from "@/components/site/PageHero";
@@ -9,13 +9,10 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Separator } from "@/components/ui/separator";
 import { Textarea } from "@/components/ui/textarea";
 
-export const Route = createFileRoute("/cancel/$id")({
-  head: () => ({ meta: [{ title: "Cancel booking · Paryatan Bharati" }] }),
-  component: Cancel,
-});
+export const Route = { component: Cancel };
 
 function Cancel() {
-  const { id } = Route.useParams();
+  const { id } = useParams();
   const [done, setDone] = useState(false);
   const [reason, setReason] = useState("plans-changed");
 
@@ -77,7 +74,7 @@ function Cancel() {
               </div>
 
               <div className="mt-8 flex items-center justify-between">
-                <Button asChild variant="ghost"><Link to="/trips/$id" params={{ id }}><ArrowLeft className="h-4 w-4" /> Keep my trip</Link></Button>
+                <Button asChild variant="ghost"><Link to={`/trips/${id}`}><ArrowLeft className="h-4 w-4" /> Keep my trip</Link></Button>
                 <Button variant="hero" onClick={() => setDone(true)}>
                   <AlertTriangle className="h-4 w-4" /> Confirm cancellation
                 </Button>

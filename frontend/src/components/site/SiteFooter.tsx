@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link } from "react-router-dom";
 import { Apple, Compass, Facebook, Instagram, Linkedin, Mail, MapPin, Phone, Play, Youtube } from "lucide-react";
 
 const columns = [

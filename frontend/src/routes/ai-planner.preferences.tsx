@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useNavigate } from "react-router-dom";
 import {
   Bike,
   Building2,
@@ -35,10 +35,7 @@ import { Separator } from "@/components/ui/separator";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
 
-export const Route = createFileRoute("/ai-planner/preferences")({
-  head: () => ({ meta: [{ title: "Travel preferences · AI Planner · Paryatan Bharati" }] }),
-  component: PreferencesWizard,
-});
+export const Route = { component: PreferencesWizard };
 
 const STEPS = ["Destination", "Dates & budget", "Travellers", "Style", "Transport & stay", "Extras"];
 

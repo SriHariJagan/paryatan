@@ -1,4 +1,3 @@
-import { createFileRoute } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { Search, Loader2, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -14,19 +13,7 @@ import { SiteFooter } from "@/components/site/SiteFooter";
 import { DestinationCard } from "@/components/site/DestinationCard";
 import destKerala from "@/assets/dest-kerala.jpg";
 
-export const Route = createFileRoute("/design-system")({
-  head: () => ({
-    meta: [
-      { title: "Design System — Paryatan Bharati" },
-      {
-        name: "description",
-        content:
-          "The Paryatan Bharati design language: color tokens, typography, spacing, elevation and component library.",
-      },
-    ],
-  }),
-  component: DesignSystem,
-});
+export const Route = { component: DesignSystem };
 
 const ramps: { name: string; token: string; classes: string[] }[] = [
   {

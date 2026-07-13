@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { Link, useParams } from "react-router-dom";
 import { BookOpen, GraduationCap, Landmark, MapPin, Package, Search, UtensilsCrossed } from "lucide-react";
 import { PageShell } from "@/components/site/PageShell";
 import { PageHero } from "@/components/site/PageHero";
@@ -12,15 +12,7 @@ import destTemple from "@/assets/dest-temple.jpg";
 import foodChaat from "@/assets/food-chaat.jpg";
 import heroTaj from "@/assets/hero-taj.jpg";
 
-export const Route = createFileRoute("/search")({
-  head: () => ({
-    meta: [
-      { title: "Search · Paryatan Bharati" },
-      { name: "description", content: "Search destinations, packages, blogs, courses, schemes, temples and local food." },
-    ],
-  }),
-  component: SearchPage,
-});
+export const Route = { component: SearchPage };
 
 const TABS = [
   { id: "all", label: "All" },

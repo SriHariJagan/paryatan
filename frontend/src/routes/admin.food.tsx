@@ -1,11 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { EntityManager, StatusBadge, type Column } from "@/components/admin/EntityManager";
 import { UtensilsCrossed, Star } from "lucide-react";
 
-export const Route = createFileRoute("/admin/food")({
-  component: FoodPage,
-});
+export const Route = { component: FoodPage };
 
 type Dish = { id: number; name: string; cuisine: string; city: string; restaurant: string; rating: number; status: "Published" | "Draft" | "Featured" };
 

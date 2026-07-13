@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { Link, useParams } from "react-router-dom";
 import { Bookmark, ChevronRight, Clock, Facebook, Heart, Linkedin, Twitter } from "lucide-react";
 import { PageShell } from "@/components/site/PageShell";
 import { Badge } from "@/components/ui/badge";
@@ -8,16 +8,7 @@ import heroTaj from "@/assets/hero-taj.jpg";
 import destKerala from "@/assets/dest-kerala.jpg";
 import destVaranasi from "@/assets/dest-varanasi.jpg";
 
-export const Route = createFileRoute("/blogs/$slug")({
-  head: ({ params }) => ({
-    meta: [
-      { title: `${params.slug.replace(/-/g, " ")} · Paryatan Bharati Journal` },
-      { name: "description", content: "A long-form story from the Paryatan Bharati travel journal." },
-      { property: "og:image", content: "" },
-    ],
-  }),
-  component: BlogDetails,
-});
+export const Route = { component: BlogDetails };
 
 const TOC = [
   { id: "prologue", label: "Prologue" },

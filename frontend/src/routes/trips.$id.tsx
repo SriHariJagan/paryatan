@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { Link, useParams } from "react-router-dom";
 import {
   BellRing,
   CalendarDays,
@@ -23,13 +23,10 @@ import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import destKerala from "@/assets/dest-kerala.jpg";
 
-export const Route = createFileRoute("/trips/$id")({
-  head: () => ({ meta: [{ title: "Trip details · Paryatan Bharati" }] }),
-  component: TripDetails,
-});
+export const Route = { component: TripDetails };
 
 function TripDetails() {
-  const { id } = Route.useParams();
+  const { id } = useParams();
   return (
     <PageShell>
       <PageHero
@@ -140,7 +137,7 @@ function TripDetails() {
               <p className="mt-1 text-sm text-muted-foreground">Modify dates, guests or cancel with clear refund estimates.</p>
               <div className="mt-4 flex flex-col gap-2">
                 <Button asChild variant="outline"><Link to="/bookings">Modify booking</Link></Button>
-                <Button asChild variant="ghost" className="text-destructive"><Link to="/cancel/$id" params={{ id }}>Cancel trip</Link></Button>
+                <Button asChild variant="ghost" className="text-destructive"><Link to={`/cancel/${id}`}>Cancel trip</Link></Button>
               </div>
             </div>
           </aside>

@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { Link, useParams } from "react-router-dom";
 import {
   Bed,
   CalendarDays,
@@ -30,10 +30,7 @@ import destTemple from "@/assets/dest-temple.jpg";
 import foodThali from "@/assets/food-thali.jpg";
 import foodChaat from "@/assets/food-chaat.jpg";
 
-export const Route = createFileRoute("/ai-planner/itinerary")({
-  head: () => ({ meta: [{ title: "Your itinerary · AI Planner · Paryatan Bharati" }] }),
-  component: Itinerary,
-});
+export const Route = { component: Itinerary };
 
 const DAYS = [
   { d: "Day 1", city: "Kochi", title: "Colonial cafés & Kathakali", stops: ["Fort Kochi walk", "Chinese fishing nets", "Kathakali show"], img: destKerala },

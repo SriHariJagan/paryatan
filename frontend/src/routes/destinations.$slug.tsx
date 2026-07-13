@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { Link, useParams } from "react-router-dom";
 import {
   Bus,
   Calendar,
@@ -31,27 +31,14 @@ import destVaranasi from "@/assets/dest-varanasi.jpg";
 import destHampi from "@/assets/heritage-hampi.jpg";
 import foodThali from "@/assets/food-thali.jpg";
 
-export const Route = createFileRoute("/destinations/$slug")({
-  head: ({ params }) => ({
-    meta: [
-      { title: `${cap(params.slug)} · Destination · Paryatan Bharati` },
-      {
-        name: "description",
-        content: `Complete travel guide for ${cap(params.slug)} — history, best time to visit, how to reach, food, festivals and curated packages.`,
-      },
-      { property: "og:title", content: `${cap(params.slug)} · Paryatan Bharati` },
-      { property: "og:image", content: `https://images.unsplash.com/photo-1564507592333-c60657eea523?w=1200` },
-    ],
-  }),
-  component: DestinationDetailsPage,
-});
+export const Route = { component: DestinationDetailsPage };
 
 function cap(s: string) {
   return s.charAt(0).toUpperCase() + s.slice(1);
 }
 
 function DestinationDetailsPage() {
-  const { slug } = Route.useParams();
+  const { slug } = useParams();
   const title = cap(slug);
 
   return (

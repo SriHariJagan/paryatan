@@ -1,11 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { EntityManager, StatusBadge, type Column } from "@/components/admin/EntityManager";
 import { Building2 } from "lucide-react";
 
-export const Route = createFileRoute("/admin/banking")({
-  component: BankingPage,
-});
+export const Route = { component: BankingPage };
 
 type Partner = { id: number; bank: string; offer: string; discount: string; cards: string; emi: string; status: "Published" | "Scheduled" | "Draft" };
 

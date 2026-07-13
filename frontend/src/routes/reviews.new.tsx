@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { Link, useParams } from "react-router-dom";
 import { Camera, CheckCircle2, Star } from "lucide-react";
 import { PageShell } from "@/components/site/PageShell";
 import { PageHero } from "@/components/site/PageHero";
@@ -9,10 +9,7 @@ import { Separator } from "@/components/ui/separator";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
 
-export const Route = createFileRoute("/reviews/new")({
-  head: () => ({ meta: [{ title: "Rate your trip · Paryatan Bharati" }] }),
-  component: NewReview,
-});
+export const Route = { component: NewReview };
 
 const CATEGORIES = ["Destination", "Hotel", "Guide", "Food", "Overall experience"];
 

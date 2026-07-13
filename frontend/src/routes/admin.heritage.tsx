@@ -1,11 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { EntityManager, StatusBadge, type Column } from "@/components/admin/EntityManager";
 import { Castle } from "lucide-react";
 
-export const Route = createFileRoute("/admin/heritage")({
-  component: HeritagePage,
-});
+export const Route = { component: HeritagePage };
 
 type Site = { id: number; name: string; state: string; era: string; type: string; unesco: boolean; status: "Published" | "Draft" | "Featured" };
 

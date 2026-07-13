@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { Link, useParams } from "react-router-dom";
 import { Clock, Search, TrendingUp } from "lucide-react";
 import { PageShell } from "@/components/site/PageShell";
 import { PageHero } from "@/components/site/PageHero";
@@ -12,15 +12,7 @@ import destVaranasi from "@/assets/dest-varanasi.jpg";
 import foodChaat from "@/assets/food-chaat.jpg";
 import heroTaj from "@/assets/hero-taj.jpg";
 
-export const Route = createFileRoute("/blogs")({
-  head: () => ({
-    meta: [
-      { title: "Travel Journal · Paryatan Bharati" },
-      { name: "description", content: "Slow travel stories, guides, itineraries and culture writing from across India." },
-    ],
-  }),
-  component: BlogsPage,
-});
+export const Route = { component: BlogsPage };
 
 const featured = { img: heroTaj, t: "Sunrise at the Taj: a photographer's field notes", cat: "Heritage", read: 8, slug: "sunrise-taj" };
 const trending = [
@@ -66,7 +58,7 @@ function BlogsPage() {
               <span>By Kabir Menon</span>
             </div>
             <Button asChild variant="hero" className="mt-6 w-fit">
-              <Link to="/blogs/$slug" params={{ slug: featured.slug }}>Read story</Link>
+              <Link to={`/blogs/${featured.slug}`}>Read story</Link>
             </Button>
           </div>
         </article>
@@ -114,7 +106,7 @@ function BlogsPage() {
 
 function BlogCard({ b }: { b: { img: string; t: string; cat: string; read: number; slug: string } }) {
   return (
-    <Link to="/blogs/$slug" params={{ slug: b.slug }} className="surface-card hover-lift group block overflow-hidden">
+    <Link to={`/blogs/${b.slug}`} className="surface-card hover-lift group block overflow-hidden">
       <div className="img-zoom aspect-[4/3]">
         <img src={b.img} alt={b.t} className="h-full w-full object-cover" loading="lazy" />
       </div>

@@ -1,12 +1,9 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { EntityManager, StatusBadge, type Column } from "@/components/admin/EntityManager";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { BadgeCheck, Shield } from "lucide-react";
 
-export const Route = createFileRoute("/admin/users")({
-  component: UsersPage,
-});
+export const Route = { component: UsersPage };
 
 type User = {
   id: number;

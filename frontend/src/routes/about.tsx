@@ -1,4 +1,3 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { Building2, Compass, Flag, Globe, Heart, MapPin, Sparkles, Users } from "lucide-react";
 import { PageShell } from "@/components/site/PageShell";
 import { PageHero } from "@/components/site/PageHero";
@@ -7,15 +6,7 @@ import destKerala from "@/assets/dest-kerala.jpg";
 import destRaj from "@/assets/dest-rajasthan.jpg";
 import heroTaj from "@/assets/hero-taj.jpg";
 
-export const Route = createFileRoute("/about")({
-  head: () => ({
-    meta: [
-      { title: "About · Paryatan Bharati" },
-      { name: "description", content: "Our mission, vision and the team building India's digital tourism ecosystem." },
-    ],
-  }),
-  component: AboutPage,
-});
+export const Route = { component: AboutPage };
 
 function AboutPage() {
   return (

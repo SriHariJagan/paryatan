@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link } from "react-router-dom";
 import { Bell, Compass, Heart, Menu, Search, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {

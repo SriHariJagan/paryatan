@@ -1,11 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { Button } from "@/components/ui/button";
 import { FileText, FileSpreadsheet, FileDown, Calendar, MapPin, Package } from "lucide-react";
 
-export const Route = createFileRoute("/admin/reports")({
-  component: ReportsPage,
-});
+export const Route = { component: ReportsPage };
 
 const reports = [
   { icon: Calendar, title: "Monthly revenue report", desc: "Package-wise breakdown of ₹1.28 Cr in July 2026.", tags: ["Monthly", "Revenue"] },

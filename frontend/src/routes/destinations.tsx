@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { Link, useParams } from "react-router-dom";
 import { Filter, Grid3x3, Heart, Map, MapPin, Search, SlidersHorizontal, Star } from "lucide-react";
 import { PageShell } from "@/components/site/PageShell";
 import { PageHero } from "@/components/site/PageHero";
@@ -22,24 +22,7 @@ import destTemple from "@/assets/dest-temple.jpg";
 import destHampi from "@/assets/heritage-hampi.jpg";
 import heroTaj from "@/assets/hero-taj.jpg";
 
-export const Route = createFileRoute("/destinations")({
-  head: () => ({
-    meta: [
-      { title: "Destinations · Paryatan Bharati" },
-      {
-        name: "description",
-        content:
-          "Browse every state and region of India — heritage, adventure, spiritual, coastal and student-friendly destinations, curated in one place.",
-      },
-      { property: "og:title", content: "Destinations · Paryatan Bharati" },
-      {
-        property: "og:description",
-        content: "Curated Indian destinations across heritage, adventure, spiritual and coastal themes.",
-      },
-    ],
-  }),
-  component: DestinationsPage,
-});
+export const Route = { component: DestinationsPage };
 
 const CATEGORIES = [
   "All",
@@ -302,7 +285,7 @@ function DestCard({ d }: { d: Dest }) {
         </dl>
         <div className="mt-5 flex items-center gap-2">
           <Button asChild variant="hero" size="sm" className="flex-1">
-            <Link to="/destinations/$slug" params={{ slug: d.slug }}>
+            <Link to={`/destinations/${d.slug}`}>
               View details
             </Link>
           </Button>

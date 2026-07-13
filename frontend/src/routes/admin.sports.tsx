@@ -1,11 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { EntityManager, StatusBadge, type Column } from "@/components/admin/EntityManager";
 import { Trophy } from "lucide-react";
 
-export const Route = createFileRoute("/admin/sports")({
-  component: SportsPage,
-});
+export const Route = { component: SportsPage };
 
 type Event = { id: number; name: string; sport: string; state: string; venue: string; date: string; status: "Published" | "Scheduled" | "Draft" };
 

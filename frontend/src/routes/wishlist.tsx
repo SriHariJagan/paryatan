@@ -1,4 +1,3 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { Heart, MapPin, Star, Trash2 } from "lucide-react";
 import { PageShell } from "@/components/site/PageShell";
 import { PageHero } from "@/components/site/PageHero";
@@ -12,12 +11,7 @@ import destLadakh from "@/assets/dest-ladakh.jpg";
 import destTemple from "@/assets/dest-temple.jpg";
 import foodThali from "@/assets/food-thali.jpg";
 
-export const Route = createFileRoute("/wishlist")({
-  head: () => ({
-    meta: [{ title: "Wishlist · Paryatan Bharati" }],
-  }),
-  component: WishlistPage,
-});
+export const Route = { component: WishlistPage };
 
 const items = [
   { img: destKerala, t: "Kerala Backwaters", s: "Kerala · Coastal", tag: "Destination", r: 4.9 },

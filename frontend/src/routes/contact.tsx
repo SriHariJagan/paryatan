@@ -1,4 +1,3 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { LifeBuoy, Mail, MapPin, MessageCircle, Phone, Send, Shield } from "lucide-react";
 import { PageShell } from "@/components/site/PageShell";
 import { PageHero } from "@/components/site/PageHero";
@@ -8,15 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import destVaranasi from "@/assets/dest-varanasi.jpg";
 
-export const Route = createFileRoute("/contact")({
-  head: () => ({
-    meta: [
-      { title: "Contact · Paryatan Bharati" },
-      { name: "description", content: "Talk to our travel planners, get support, or reach the 24×7 emergency travel helpline." },
-    ],
-  }),
-  component: ContactPage,
-});
+export const Route = { component: ContactPage };
 
 function ContactPage() {
   return (

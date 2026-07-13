@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -10,9 +9,7 @@ import { Separator } from "@/components/ui/separator";
 import { Globe, Palette, Users, Shield, KeyRound, Mail, MessageSquare, Database, Share2, Search, Cloud, Zap } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-export const Route = createFileRoute("/admin/settings")({
-  component: SettingsPage,
-});
+export const Route = { component: SettingsPage };
 
 const tabs = [
   { id: "general", label: "Website", icon: Globe },

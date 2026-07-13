@@ -1,12 +1,9 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { Button } from "@/components/ui/button";
 import { Bell, CreditCard, MessageSquare, ShieldCheck, Star, UserPlus } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-export const Route = createFileRoute("/admin/notifications")({
-  component: NotificationsPage,
-});
+export const Route = { component: NotificationsPage };
 
 const items = [
   { icon: CreditCard, tone: "primary", title: "Payment received", detail: "₹64,800 · Booking PBK-24019 · Priya Ranganathan", time: "2m ago", unread: true },

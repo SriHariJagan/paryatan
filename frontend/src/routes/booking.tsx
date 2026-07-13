@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
 import { Check, CheckCircle2, ChevronLeft, ChevronRight, CreditCard, Sparkles } from "lucide-react";
 import { PageShell } from "@/components/site/PageShell";
 import { Button } from "@/components/ui/button";
@@ -8,10 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { Checkbox } from "@/components/ui/checkbox";
 
-export const Route = createFileRoute("/booking")({
-  head: () => ({ meta: [{ title: "Book your trip · Paryatan Bharati" }] }),
-  component: BookingFlow,
-});
+export const Route = { component: BookingFlow };
 
 const STEPS = ["Package", "Travellers", "Add-ons", "Payment", "Confirmed"];
 

@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { Link, useParams } from "react-router-dom";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -16,9 +16,7 @@ import heritageHampi from "@/assets/heritage-hampi.jpg";
 import foodThali from "@/assets/food-thali.jpg";
 import foodChaat from "@/assets/food-chaat.jpg";
 
-export const Route = createFileRoute("/admin/gallery")({
-  component: GalleryPage,
-});
+export const Route = { component: GalleryPage };
 
 const folders = [
   { name: "Destinations", count: 128 },

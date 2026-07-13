@@ -1,12 +1,9 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { Button } from "@/components/ui/button";
 import { StatCard } from "@/components/admin/StatCard";
 import { IndianRupee, TrendingUp, Users, Globe2 } from "lucide-react";
 
-export const Route = createFileRoute("/admin/analytics")({
-  component: AnalyticsPage,
-});
+export const Route = { component: AnalyticsPage };
 
 const states = [
   { name: "Rajasthan", value: 92 },

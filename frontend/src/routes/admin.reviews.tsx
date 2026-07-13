@@ -1,12 +1,9 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { EntityManager, StatusBadge, type Column } from "@/components/admin/EntityManager";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Star } from "lucide-react";
 
-export const Route = createFileRoute("/admin/reviews")({
-  component: ReviewsPage,
-});
+export const Route = { component: ReviewsPage };
 
 type Review = { id: number; author: string; initials: string; target: string; rating: number; excerpt: string; date: string; status: "Approved" | "Pending" | "Featured" | "Archived" };
 

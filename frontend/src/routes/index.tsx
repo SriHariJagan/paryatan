@@ -1,4 +1,3 @@
-import { createFileRoute } from "@tanstack/react-router";
 import {
   ArrowRight,
   Award,
@@ -49,25 +48,7 @@ import foodChaat from "@/assets/food-chaat.jpg";
 import heritageHampi from "@/assets/heritage-hampi.jpg";
 import newsletterBg from "@/assets/newsletter-bg.jpg";
 
-export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Paryatan Bharati — Explore India's Heritage, Culture & Travel" },
-      {
-        name: "description",
-        content:
-          "Plan trips across India's temples, mountains, heritage sites and food trails with a trusted, premium tourism platform powered by AI and government partnerships.",
-      },
-      { property: "og:title", content: "Paryatan Bharati — Discover Incredible India" },
-      {
-        property: "og:description",
-        content:
-          "Heritage, culture, adventure and AI trip planning — one premium platform for exploring India.",
-      },
-    ],
-  }),
-  component: Home,
-});
+export const Route = { component: Home };
 
 function Home() {
   return (

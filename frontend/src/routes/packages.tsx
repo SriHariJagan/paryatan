@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { Link, useParams } from "react-router-dom";
 import { CalendarDays, Heart, MapPin, Star, Users } from "lucide-react";
 import { PageShell } from "@/components/site/PageShell";
 import { PageHero } from "@/components/site/PageHero";
@@ -16,20 +16,7 @@ import destTemple from "@/assets/dest-temple.jpg";
 import destHampi from "@/assets/heritage-hampi.jpg";
 import heroTaj from "@/assets/hero-taj.jpg";
 
-export const Route = createFileRoute("/packages")({
-  head: () => ({
-    meta: [
-      { title: "Tour Packages · Paryatan Bharati" },
-      {
-        name: "description",
-        content:
-          "Handpicked tour packages across India — family, adventure, luxury, student and pilgrimage journeys with transparent pricing.",
-      },
-      { property: "og:title", content: "Tour Packages · Paryatan Bharati" },
-    ],
-  }),
-  component: PackagesPage,
-});
+export const Route = { component: PackagesPage };
 
 const PACKAGES = [
   { slug: "golden-triangle", title: "Golden Triangle Classic", cities: "Delhi · Agra · Jaipur", days: 5, price: 24999, mrp: 32000, type: "Heritage", rating: 4.8, image: heroTaj },
@@ -143,7 +130,7 @@ function PackageCard({ p }: { p: Pkg }) {
             </p>
           </div>
           <Button asChild variant="hero" size="sm">
-            <Link to="/packages/$slug" params={{ slug: p.slug }}>Book now</Link>
+            <Link to={`/packages/${p.slug}`}>Book now</Link>
           </Button>
         </div>
       </div>

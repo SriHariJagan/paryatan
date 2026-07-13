@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { Link, useParams } from "react-router-dom";
 import {
   ArrowRight,
   Bot,
@@ -19,25 +19,7 @@ import destLadakh from "@/assets/dest-ladakh.jpg";
 import destRaj from "@/assets/dest-rajasthan.jpg";
 import destHimalaya from "@/assets/dest-himalaya.jpg";
 
-export const Route = createFileRoute("/ai-planner")({
-  head: () => ({
-    meta: [
-      { title: "AI Trip Planner · Paryatan Bharati" },
-      {
-        name: "description",
-        content:
-          "Plan India trips with an AI travel consultant — personalized itineraries, budgets, hotels and transport in under 30 seconds.",
-      },
-      { property: "og:title", content: "AI Trip Planner · Paryatan Bharati" },
-      {
-        property: "og:description",
-        content:
-          "Personalized India itineraries powered by AI — routes, stays, food and budget, tailored to your travel style.",
-      },
-    ],
-  }),
-  component: AiPlannerLanding,
-});
+export const Route = { component: AiPlannerLanding };
 
 const BENEFITS = [
   { icon: Sparkles, t: "Personalized in seconds", d: "Tailored to your style, budget, dates and interests." },

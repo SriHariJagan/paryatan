@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { Link, useParams } from "react-router-dom";
 import {
   Bed,
   Bus,
@@ -27,15 +27,7 @@ import destRaj from "@/assets/dest-rajasthan.jpg";
 import destHampi from "@/assets/heritage-hampi.jpg";
 import foodThali from "@/assets/food-thali.jpg";
 
-export const Route = createFileRoute("/packages/$slug")({
-  head: ({ params }) => ({
-    meta: [
-      { title: `${humanize(params.slug)} · Package · Paryatan Bharati` },
-      { name: "description", content: `Detailed itinerary, hotels, inclusions and pricing for ${humanize(params.slug)}.` },
-    ],
-  }),
-  component: PackageDetails,
-});
+export const Route = { component: PackageDetails };
 
 function humanize(s: string) {
   return s.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
@@ -50,7 +42,7 @@ const ITINERARY = [
 ];
 
 function PackageDetails() {
-  const { slug } = Route.useParams();
+  const { slug } = useParams();
   const title = humanize(slug);
   return (
     <PageShell>
