@@ -38,7 +38,7 @@ function Processing() {
     const stepTimer = setInterval(() => setI((v) => (v < STEPS.length ? v + 1 : v)), 2400);
     const factTimer = setInterval(() => setFactIdx((v) => (v + 1) % FACTS.length), 3200);
     const imgTimer = setInterval(() => setImgIdx((v) => (v + 1) % IMGS.length), 2800);
-    const done = setTimeout(() => navigate({ to: "/ai-planner/itinerary" }), STEPS.length * 2400 + 500);
+    const done = setTimeout(() => navigate("/ai-planner/itinerary"), STEPS.length * 2400 + 500);
     return () => {
       clearInterval(stepTimer);
       clearInterval(factTimer);

@@ -14,6 +14,7 @@ import {
 import { PageShell } from "@/components/site/PageShell";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Skeleton } from "@/components/ui/skeleton";
 import heroTaj from "@/assets/hero-taj.jpg";
 import destKerala from "@/assets/dest-kerala.jpg";
 import destLadakh from "@/assets/dest-ladakh.jpg";
@@ -33,6 +34,11 @@ const BENEFITS = [
 const sampleImages: Record<string, string> = { heroTaj, destKerala, destLadakh, destRaj, destHimalaya, destGoa: destRaj, destTemple: heroTaj, destHampi: destHimalaya };
 
 function AiPlannerLanding() {
+  const { data: samples = [], isLoading: samplesLoading } = useQuery({
+    queryKey: ["packages", "ai-samples"],
+    queryFn: getPackages,
+  });
+
   return (
     <PageShell>
       {/* Hero */}
@@ -122,7 +128,9 @@ function AiPlannerLanding() {
             </Button>
           </div>
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {samples.slice(0, 4).map((s: PackageRecord) => (
+            {samplesLoading ? (
+              Array.from({ length: 4 }).map((_, index) => <SampleSkeleton key={index} />)
+            ) : samples.slice(0, 4).map((s: PackageRecord) => (
               <article key={s.slug} className="surface-card hover-lift group overflow-hidden">
                 <div className="img-zoom relative aspect-[4/3]">
                   <img src={sampleImages[s.image] ?? heroTaj} alt={s.title} className="h-full w-full object-cover" loading="lazy" />
@@ -160,6 +168,23 @@ function AiPlannerLanding() {
         </div>
       </section>
     </PageShell>
+  );
+}
+
+function SampleSkeleton() {
+  return (
+    <article className="surface-card overflow-hidden">
+      <Skeleton className="aspect-[4/3] w-full rounded-none" />
+      <div className="space-y-3 p-5">
+        <Skeleton className="h-5 w-20" />
+        <Skeleton className="h-6 w-40" />
+        <Skeleton className="h-4 w-32" />
+        <div className="flex items-center justify-between">
+          <Skeleton className="h-7 w-24" />
+          <Skeleton className="h-9 w-20" />
+        </div>
+      </div>
+    </article>
   );
 }
 

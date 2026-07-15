@@ -15,24 +15,24 @@ function ProfilePage() {
     <PageShell>
       {/* Cover */}
       <section className="relative">
-        <div className="relative h-56 overflow-hidden bg-gradient-royal">
-          <img src={destKerala} alt="" className="h-full w-full object-cover opacity-40" />
+        <div className="relative h-48 overflow-hidden bg-gradient-royal sm:h-56 mb-16" >
+          <img src={destKerala} alt="" className="h-full w-full object-cover opacity-50" />
         </div>
-        <div className="mx-auto -mt-16 max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="surface-card flex flex-col items-start gap-6 p-6 sm:flex-row sm:items-center">
-            <div className="relative">
-              <div className="grid h-24 w-24 place-items-center rounded-full bg-gradient-sunset font-display text-3xl font-semibold text-accent-foreground shadow-md">
+        <div className="mx-auto -mt-10 max-w-7xl px-4 sm:-mt-12 sm:px-6 lg:px-8">
+          <div className="surface-card flex flex-col items-start gap-5 p-5 sm:flex-row sm:items-end sm:p-6">
+            <div className="relative shrink-0">
+              <div className="grid h-24 w-24 place-items-center rounded-full bg-gradient-sunset font-display text-3xl font-semibold text-accent-foreground shadow-md ring-4 ring-background sm:h-28 sm:w-28">
                 AS
               </div>
               <button
                 aria-label="Change photo"
-                className="absolute -bottom-1 -right-1 grid h-8 w-8 place-items-center rounded-full bg-primary text-primary-foreground shadow-sm"
+                className="absolute bottom-1 right-1 grid h-8 w-8 place-items-center rounded-full bg-primary text-primary-foreground shadow-sm ring-2 ring-background"
               >
                 <Camera className="h-4 w-4" />
               </button>
             </div>
-            <div className="min-w-0 flex-1">
-              <h1 className="text-hero">Ananya Sharma</h1>
+            <div className="min-w-0 flex-1 pb-1">
+              <h1 className="font-display text-4xl font-semibold tracking-normal text-foreground sm:text-5xl lg:text-6xl">Ananya Sharma</h1>
               <p className="mt-1 flex items-center gap-2 text-sm text-muted-foreground">
                 <MapPin className="h-4 w-4" /> Bengaluru, India · Member since 2024
               </p>
@@ -41,7 +41,7 @@ function ProfilePage() {
                 <Badge className="bg-royal-50 text-primary hover:bg-royal-50">Gold member</Badge>
               </div>
             </div>
-            <div className="flex gap-2">
+            <div className="flex shrink-0 gap-2 pb-2">
               <Button variant="outline"><Settings className="h-4 w-4" /> Settings</Button>
               <Button variant="hero">Edit profile</Button>
             </div>

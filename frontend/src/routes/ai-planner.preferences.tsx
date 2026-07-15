@@ -271,7 +271,7 @@ function PreferencesWizard() {
                 Continue <ChevronRight className="h-4 w-4" />
               </Button>
             ) : (
-              <Button variant="hero" onClick={() => navigate({ to: "/ai-planner/processing" })}>
+              <Button variant="hero" onClick={() => navigate("/ai-planner/processing")}>
                 <Sparkles className="h-4 w-4" /> Generate itinerary
               </Button>
             )}

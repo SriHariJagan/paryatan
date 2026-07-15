@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query";
+﻿import { useQuery } from "@tanstack/react-query";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { getAdminCollection } from "@/lib/api";
 import { EntityManager, StatusBadge, type Column } from "@/components/admin/EntityManager";
@@ -22,14 +22,18 @@ const columns: Column<Partner>[] = [
 ];
 
 function BankingPage() {
+  const { data: rows = [], isLoading, isError } = useQuery({
+    queryKey: ['admin', 'banking'],
+    queryFn: () => getAdminCollection<Partner>('banking'),
+  });
+
   return (
     <AdminShell title="Banking Partners" breadcrumbs={[{ label: "Banking" }]}>
-      {isLoading ? (
-        <p className="text-sm text-muted-foreground">Loading backend data...</p>
-      ) : isError ? (
+      {isError ? (
         <p className="text-sm text-destructive">Unable to load backend data.</p>
       ) : (
         <EntityManager<Partner>
+          isLoading={isLoading}
           columns={columns}
           data={rows} searchKeys={["bank", "offer"]} primaryAction="New partner" />
         )}

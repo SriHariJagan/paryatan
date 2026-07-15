@@ -12,7 +12,8 @@ import { Textarea } from "@/components/ui/textarea";
 export const Route = { component: Cancel };
 
 function Cancel() {
-  const { id } = useParams();
+  const { id: rawId } = useParams();
+  const id = rawId ?? "KX82HQP";
   const [done, setDone] = useState(false);
   const [reason, setReason] = useState("plans-changed");
 

@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query";
+﻿import { useQuery } from "@tanstack/react-query";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { getAdminCollection } from "@/lib/api";
 import { EntityManager, StatusBadge, type Column } from "@/components/admin/EntityManager";
@@ -49,14 +49,18 @@ const columns: Column<Program>[] = [
 ];
 
 function StudentsPage() {
+  const { data: rows = [], isLoading, isError } = useQuery({
+    queryKey: ['admin', 'students'],
+    queryFn: () => getAdminCollection<Program>('students'),
+  });
+
   return (
     <AdminShell title="Student Tourism" breadcrumbs={[{ label: "Student Tourism" }]}>
-      {isLoading ? (
-        <p className="text-sm text-muted-foreground">Loading backend data...</p>
-      ) : isError ? (
+      {isError ? (
         <p className="text-sm text-destructive">Unable to load backend data.</p>
       ) : (
         <EntityManager<Program>
+          isLoading={isLoading}
           columns={columns}
           data={rows}
         searchKeys={["title", "institute"]}

@@ -1,4 +1,4 @@
-import { Link, useParams } from "react-router-dom";
+﻿import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import {
   Users,
@@ -29,6 +29,15 @@ const revenueSeries = [42, 58, 51, 66, 71, 63, 79, 85, 74, 92, 88, 104];
 const bookingsSeries = [180, 210, 195, 240, 260, 235, 300, 320, 285, 360, 350, 410];
 
 function AdminDashboard() {
+  const { data: recentBookings = [] } = useQuery({
+    queryKey: ["admin", "bookings"],
+    queryFn: () => getAdminCollection<Record<string, any>>("bookings"),
+  });
+  const { data: topDestinations = [] } = useQuery({
+    queryKey: ["admin", "destinations"],
+    queryFn: () => getAdminCollection<Record<string, any>>("destinations"),
+  });
+
   return (
     <AdminShell
       title="Welcome back, Aarav"

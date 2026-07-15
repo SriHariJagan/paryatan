@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query";
+﻿import { useQuery } from "@tanstack/react-query";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { getAdminCollection } from "@/lib/api";
 import { EntityManager, StatusBadge, type Column } from "@/components/admin/EntityManager";
@@ -21,14 +21,18 @@ const columns: Column<Temple>[] = [
 ];
 
 function TemplesPage() {
+  const { data: rows = [], isLoading, isError } = useQuery({
+    queryKey: ['admin', 'temples'],
+    queryFn: () => getAdminCollection<Temple>('temples'),
+  });
+
   return (
     <AdminShell title="Temple Management" breadcrumbs={[{ label: "Temples" }]}>
-      {isLoading ? (
-        <p className="text-sm text-muted-foreground">Loading backend data...</p>
-      ) : isError ? (
+      {isError ? (
         <p className="text-sm text-destructive">Unable to load backend data.</p>
       ) : (
         <EntityManager<Temple>
+          isLoading={isLoading}
           columns={columns}
           data={rows} searchKeys={["name", "state", "deity"]} primaryAction="New temple" />
         )}

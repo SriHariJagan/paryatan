@@ -1,5 +1,6 @@
-import { Link, useParams } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
+import { useState } from "react";
 import { CalendarDays, Heart, MapPin, Star, Users } from "lucide-react";
 import { PageShell } from "@/components/site/PageShell";
 import { PageHero } from "@/components/site/PageHero";
@@ -7,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Separator } from "@/components/ui/separator";
+import { Skeleton } from "@/components/ui/skeleton";
 
 import destKerala from "@/assets/dest-kerala.jpg";
 import destLadakh from "@/assets/dest-ladakh.jpg";
@@ -32,6 +34,20 @@ const packageImages: Record<string, string> = {
 };
 
 function PackagesPage() {
+  const [page, setPage] = useState(1);
+  const pageSize = 9;
+  const {
+    data: packages = [],
+    isLoading,
+    isError,
+  } = useQuery({
+    queryKey: ["packages"],
+    queryFn: getPackages,
+  });
+  const pageCount = Math.max(1, Math.ceil(packages.length / pageSize));
+  const currentPage = Math.min(page, pageCount);
+  const pageItems = packages.slice((currentPage - 1) * pageSize, currentPage * pageSize);
+
   return (
     <PageShell>
       <PageHero
@@ -63,20 +79,55 @@ function PackagesPage() {
               </p>
             </div>
             {isLoading ? (
-              <p className="text-sm text-muted-foreground">Loading packages...</p>
+              <PackageSkeletonGrid />
             ) : isError ? (
               <p className="text-sm text-destructive">Unable to load packages from backend.</p>
             ) : (
-              <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-                {packages.map((p) => (
-                  <PackageCard key={p.slug} p={p} />
-                ))}
-              </div>
+              <>
+                <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+                  {pageItems.map((p) => (
+                    <PackageCard key={p.slug} p={p} />
+                  ))}
+                </div>
+                {packages.length > pageSize && (
+                  <div className="mt-10 flex items-center justify-center gap-1">
+                    <Button variant="outline" size="sm" disabled={currentPage === 1} onClick={() => setPage((p) => Math.max(1, p - 1))}>Previous</Button>
+                    {Array.from({ length: Math.min(5, pageCount) }).map((_, index) => {
+                      const n = index + 1;
+                      return (
+                        <Button key={n} variant={n === currentPage ? "outline" : "ghost"} size="sm" className={n === currentPage ? "bg-primary/10 text-primary" : ""} onClick={() => setPage(n)}>{n}</Button>
+                      );
+                    })}
+                    <Button variant="outline" size="sm" disabled={currentPage === pageCount} onClick={() => setPage((p) => Math.min(pageCount, p + 1))}>Next</Button>
+                  </div>
+                )}
+              </>
             )}
           </div>
         </div>
       </section>
     </PageShell>
+  );
+}
+
+function PackageSkeletonGrid() {
+  return (
+    <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+      {Array.from({ length: 6 }).map((_, index) => (
+        <article key={index} className="surface-card overflow-hidden">
+          <Skeleton className="aspect-[4/3] w-full rounded-none" />
+          <div className="space-y-3 p-5">
+            <Skeleton className="h-5 w-20" />
+            <Skeleton className="h-6 w-40" />
+            <Skeleton className="h-4 w-28" />
+            <div className="flex items-end justify-between">
+              <Skeleton className="h-8 w-24" />
+              <Skeleton className="h-9 w-20" />
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
   );
 }
 
@@ -93,7 +144,8 @@ function FilterGroup({ title, options }: { title: string; options: string[] }) {
   );
 }
 
-function PackageCard({ p }: { p: Pkg }) {
+function PackageCard({ p }: { p: PackageRecord }) {
+  const image = packageImages[p.image] ?? destRaj;
   const off = Math.round(((p.mrp - p.price) / p.mrp) * 100);
   return (
     <article className="surface-card hover-lift group overflow-hidden">

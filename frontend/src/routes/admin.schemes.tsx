@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query";
+﻿import { useQuery } from "@tanstack/react-query";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { getAdminCollection } from "@/lib/api";
 import { EntityManager, StatusBadge, type Column } from "@/components/admin/EntityManager";
@@ -37,14 +37,18 @@ const columns: Column<Scheme>[] = [
 ];
 
 function SchemesPage() {
+  const { data: rows = [], isLoading, isError } = useQuery({
+    queryKey: ['admin', 'schemes'],
+    queryFn: () => getAdminCollection<Scheme>('schemes'),
+  });
+
   return (
     <AdminShell title="Government Schemes" breadcrumbs={[{ label: "Government Schemes" }]}>
-      {isLoading ? (
-        <p className="text-sm text-muted-foreground">Loading backend data...</p>
-      ) : isError ? (
+      {isError ? (
         <p className="text-sm text-destructive">Unable to load backend data.</p>
       ) : (
         <EntityManager<Scheme>
+          isLoading={isLoading}
           columns={columns}
           data={rows}
         searchKeys={["name", "code", "ministry"]}

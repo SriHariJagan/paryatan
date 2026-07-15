@@ -12,6 +12,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Skeleton } from "@/components/ui/skeleton";
 
 import destKerala from "@/assets/dest-kerala.jpg";
 import destLadakh from "@/assets/dest-ladakh.jpg";
@@ -58,6 +59,16 @@ function DestinationsPage() {
   const [category, setCategory] = useState("All");
   const [region, setRegion] = useState<string[]>([]);
   const [view, setView] = useState<"grid" | "map">("grid");
+  const [page, setPage] = useState(1);
+  const pageSize = 9;
+  const {
+    data: destinations = [],
+    isLoading,
+    isError,
+  } = useQuery({
+    queryKey: ["destinations"],
+    queryFn: getDestinations,
+  });
 
   const filtered = useMemo(
     () =>
@@ -72,6 +83,14 @@ function DestinationsPage() {
       }),
     [destinations, q, category, region],
   );
+  const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize));
+  const currentPage = Math.min(page, pageCount);
+  const pageItems = filtered.slice((currentPage - 1) * pageSize, currentPage * pageSize);
+
+  function resetToFirstPage(callback: () => void) {
+    callback();
+    setPage(1);
+  }
 
   return (
     <PageShell>
@@ -103,7 +122,7 @@ function DestinationsPage() {
               <button
                 key={c}
                 type="button"
-                onClick={() => setCategory(c)}
+                onClick={() => resetToFirstPage(() => setCategory(c))}
                 className={
                   "rounded-full border px-4 py-2 text-sm font-medium transition-colors " +
                   (category === c
@@ -142,7 +161,7 @@ function DestinationsPage() {
                   <Checkbox
                     checked={region.includes(r)}
                     onCheckedChange={(v) =>
-                      setRegion((prev) => (v ? [...prev, r] : prev.filter((p) => p !== r)))
+                      resetToFirstPage(() => setRegion((prev) => (v ? [...prev, r] : prev.filter((p) => p !== r))))
                     }
                   />
                   {r} India
@@ -178,7 +197,7 @@ function DestinationsPage() {
             </div>
 
             {isLoading ? (
-              <p className="text-sm text-muted-foreground">Loading destinations...</p>
+              <CardSkeletonGrid count={6} />
             ) : isError ? (
               <p className="text-sm text-destructive">Unable to load destinations from backend.</p>
             ) : view === "map" ? (
@@ -197,35 +216,61 @@ function DestinationsPage() {
               />
             ) : (
               <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
-                {filtered.map((d) => (
+                {pageItems.map((d) => (
                   <DestCard key={d.slug} d={d} />
                 ))}
               </div>
             )}
 
-            <div className="mt-10 flex items-center justify-center gap-1">
-              {[1, 2, 3, 4, 5].map((n) => (
+            {filtered.length > pageSize && (
+              <div className="mt-10 flex items-center justify-center gap-1">
+              <Button variant="outline" size="sm" disabled={currentPage === 1} onClick={() => setPage((p) => Math.max(1, p - 1))}>Previous</Button>
+              {Array.from({ length: Math.min(5, pageCount) }).map((_, index) => {
+                const n = index + 1;
+                return (
                 <button
                   key={n}
+                  type="button"
+                  onClick={() => setPage(n)}
                   className={
                     "min-h-10 min-w-10 rounded-md border text-sm font-medium " +
-                    (n === 1
+                    (n === currentPage
                       ? "border-primary bg-primary text-primary-foreground"
                       : "border-border bg-card hover:border-primary/40")
                   }
                 >
                   {n}
                 </button>
-              ))}
-              <span className="px-2 text-muted-foreground">…</span>
-              <button className="min-h-10 min-w-10 rounded-md border border-border bg-card text-sm">
-                42
-              </button>
-            </div>
+                );
+              })}
+              <Button variant="outline" size="sm" disabled={currentPage === pageCount} onClick={() => setPage((p) => Math.min(pageCount, p + 1))}>Next</Button>
+              </div>
+            )}
           </div>
         </div>
       </section>
     </PageShell>
+  );
+}
+
+function CardSkeletonGrid({ count }: { count: number }) {
+  return (
+    <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+      {Array.from({ length: count }).map((_, index) => (
+        <article key={index} className="surface-card overflow-hidden">
+          <Skeleton className="aspect-[4/3] w-full rounded-none" />
+          <div className="space-y-3 p-5">
+            <Skeleton className="h-5 w-32" />
+            <Skeleton className="h-4 w-24" />
+            <Skeleton className="h-12 w-full" />
+            <div className="grid grid-cols-2 gap-2">
+              <Skeleton className="h-12" />
+              <Skeleton className="h-12" />
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
   );
 }
 
@@ -238,7 +283,8 @@ function FilterGroup({ title, children }: { title: string; children: React.React
   );
 }
 
-function DestCard({ d }: { d: Dest }) {
+function DestCard({ d }: { d: DestinationRecord }) {
+  const image = destinationImages[d.image] ?? destHimalaya;
   return (
     <article className="surface-card hover-lift group flex flex-col overflow-hidden">
       <div className="img-zoom relative aspect-[4/3]">

@@ -26,7 +26,8 @@ import destKerala from "@/assets/dest-kerala.jpg";
 export const Route = { component: TripDetails };
 
 function TripDetails() {
-  const { id } = useParams();
+  const { id: rawId } = useParams();
+  const id = rawId ?? "KX82HQP";
   return (
     <PageShell>
       <PageHero

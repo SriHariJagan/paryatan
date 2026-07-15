@@ -21,6 +21,13 @@ const TOC = [
 ];
 
 function BlogDetails() {
+  const { slug = "" } = useParams();
+  const { data: blog, isLoading, isError } = useQuery({
+    queryKey: ["blog", slug],
+    queryFn: () => getBlog(slug),
+    enabled: Boolean(slug),
+  });
+
   return (
     <PageShell>
       <div className="relative aspect-[21/9] w-full overflow-hidden">

@@ -1,4 +1,4 @@
-import { AdminShell } from "@/components/admin/AdminShell";
+﻿import { AdminShell } from "@/components/admin/AdminShell";
 import { Button } from "@/components/ui/button";
 import { StatCard } from "@/components/admin/StatCard";
 import { IndianRupee, TrendingUp, Users, Globe2 } from "lucide-react";

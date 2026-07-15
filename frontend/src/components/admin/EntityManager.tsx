@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Checkbox } from "@/components/ui/checkbox";
+import { Skeleton } from "@/components/ui/skeleton";
 import {
   Table,
   TableBody,
@@ -48,6 +49,7 @@ export function EntityManager<T extends { id: string | number }>({
   searchKeys = [],
   primaryAction = "New",
   onAction,
+  isLoading = false,
 }: {
   columns: Column<T>[];
   data: T[];
@@ -55,10 +57,13 @@ export function EntityManager<T extends { id: string | number }>({
   searchKeys?: (keyof T)[];
   primaryAction?: string;
   onAction?: () => void;
+  isLoading?: boolean;
 }) {
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<Set<T["id"]>>(new Set());
   const [tab, setTab] = useState(tabs?.[0]?.value ?? "all");
+  const [page, setPage] = useState(1);
+  const pageSize = 8;
 
   const filtered = useMemo(() => {
     if (!query) return data;
@@ -68,7 +73,10 @@ export function EntityManager<T extends { id: string | number }>({
     );
   }, [data, query, searchKeys]);
 
-  const allChecked = filtered.length > 0 && filtered.every((r) => selected.has(r.id));
+  const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize));
+  const currentPage = Math.min(page, pageCount);
+  const pageRows = filtered.slice((currentPage - 1) * pageSize, currentPage * pageSize);
+  const allChecked = pageRows.length > 0 && pageRows.every((r) => selected.has(r.id));
 
   return (
     <div className="surface-card overflow-hidden">
@@ -96,7 +104,10 @@ export function EntityManager<T extends { id: string | number }>({
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <Input
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => {
+                setQuery(e.target.value);
+                setPage(1);
+              }}
               placeholder="Search…"
               className="h-9 w-64 pl-9"
             />
@@ -135,7 +146,7 @@ export function EntityManager<T extends { id: string | number }>({
                 <Checkbox
                   checked={allChecked}
                   onCheckedChange={(v) => {
-                    if (v) setSelected(new Set(filtered.map((r) => r.id)));
+                    if (v) setSelected(new Set(pageRows.map((r) => r.id)));
                     else setSelected(new Set());
                   }}
                 />
@@ -149,7 +160,25 @@ export function EntityManager<T extends { id: string | number }>({
             </TableRow>
           </TableHeader>
           <TableBody>
-            {filtered.map((row) => {
+            {isLoading ? (
+              Array.from({ length: 6 }).map((_, rowIndex) => (
+                <TableRow key={rowIndex}>
+                  <TableCell><Skeleton className="h-4 w-4" /></TableCell>
+                  {columns.map((c, colIndex) => (
+                    <TableCell key={`${String(c.key)}-${colIndex}`} className="py-3">
+                      <Skeleton className={cn("h-4", colIndex === 0 ? "w-40" : "w-24")} />
+                    </TableCell>
+                  ))}
+                  <TableCell><Skeleton className="h-8 w-8" /></TableCell>
+                </TableRow>
+              ))
+            ) : pageRows.length === 0 ? (
+              <TableRow>
+                <TableCell colSpan={columns.length + 2} className="py-10 text-center text-sm text-muted-foreground">
+                  No records found.
+                </TableCell>
+              </TableRow>
+            ) : pageRows.map((row) => {
               const checked = selected.has(row.id);
               return (
                 <TableRow key={String(row.id)} className="group transition-colors hover:bg-muted/40">
@@ -192,13 +221,27 @@ export function EntityManager<T extends { id: string | number }>({
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border px-4 py-3 text-xs text-muted-foreground">
-        <span>Showing {filtered.length} of {data.length}</span>
+        <span>
+          Showing {filtered.length === 0 ? 0 : (currentPage - 1) * pageSize + 1}
+          -{Math.min(currentPage * pageSize, filtered.length)} of {filtered.length}
+        </span>
         <div className="flex items-center gap-1">
-          <Button variant="outline" size="sm" className="h-8">Previous</Button>
-          <Button variant="outline" size="sm" className="h-8 bg-primary/10 text-primary">1</Button>
-          <Button variant="ghost" size="sm" className="h-8">2</Button>
-          <Button variant="ghost" size="sm" className="h-8">3</Button>
-          <Button variant="outline" size="sm" className="h-8">Next</Button>
+          <Button variant="outline" size="sm" className="h-8" disabled={currentPage === 1} onClick={() => setPage((p) => Math.max(1, p - 1))}>Previous</Button>
+          {Array.from({ length: Math.min(5, pageCount) }).map((_, index) => {
+            const pageNumber = index + 1;
+            return (
+              <Button
+                key={pageNumber}
+                variant={pageNumber === currentPage ? "outline" : "ghost"}
+                size="sm"
+                className={cn("h-8 min-w-8", pageNumber === currentPage && "bg-primary/10 text-primary")}
+                onClick={() => setPage(pageNumber)}
+              >
+                {pageNumber}
+              </Button>
+            );
+          })}
+          <Button variant="outline" size="sm" className="h-8" disabled={currentPage === pageCount} onClick={() => setPage((p) => Math.min(pageCount, p + 1))}>Next</Button>
         </div>
       </div>
     </div>
