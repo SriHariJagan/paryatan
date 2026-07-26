@@ -1,5 +1,5 @@
 ﻿import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { Eye, EyeOff, Loader2, Mail, Phone } from "lucide-react";
 import { AuthShell } from "@/components/site/AuthShell";
 import { Button } from "@/components/ui/button";
@@ -8,12 +8,38 @@ import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Separator } from "@/components/ui/separator";
+import { useAuth } from "@/lib/auth-context";
 
 export const Route = { component: LoginPage };
 
 function LoginPage() {
   const [show, setShow] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const { login } = useAuth();
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const redirect = searchParams.get("redirect") || "/dashboard";
+
+  async function handleLogin() {
+    if (!email || !password) {
+      setError("Please enter email and password");
+      return;
+    }
+    setLoading(true);
+    setError("");
+    try {
+      await login(email, password);
+      navigate(redirect, { replace: true });
+    } catch (err: any) {
+      setError(err.message || "Login failed");
+    } finally {
+      setLoading(false);
+    }
+  }
+
   return (
     <AuthShell
       title="Welcome back"
@@ -25,6 +51,11 @@ function LoginPage() {
         </>
       }
     >
+      {error && (
+        <div className="mb-4 rounded-md bg-destructive/10 p-3 text-sm text-destructive">
+          {error}
+        </div>
+      )}
       <Tabs defaultValue="email">
         <TabsList className="grid w-full grid-cols-2">
           <TabsTrigger value="email"><Mail className="h-4 w-4" /> Email</TabsTrigger>
@@ -34,7 +65,15 @@ function LoginPage() {
         <TabsContent value="email" className="mt-6 space-y-4">
           <div>
             <Label htmlFor="email">Email</Label>
-            <Input id="email" type="email" placeholder="you@example.com" className="mt-1.5" />
+            <Input
+              id="email"
+              type="email"
+              placeholder="you@example.com"
+              className="mt-1.5"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              onKeyDown={(e) => e.key === "Enter" && handleLogin()}
+            />
           </div>
           <div>
             <div className="flex items-center justify-between">
@@ -42,7 +81,14 @@ function LoginPage() {
               <Link to="/auth/forgot" className="text-xs text-primary hover:underline">Forgot?</Link>
             </div>
             <div className="relative mt-1.5">
-              <Input id="password" type={show ? "text" : "password"} placeholder="••••••••" />
+              <Input
+                id="password"
+                type={show ? "text" : "password"}
+                placeholder="••••••••"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                onKeyDown={(e) => e.key === "Enter" && handleLogin()}
+              />
               <button type="button" onClick={() => setShow(!show)} aria-label={show ? "Hide password" : "Show password"} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground">
                 {show ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
               </button>
@@ -51,7 +97,7 @@ function LoginPage() {
           <label className="flex items-center gap-2 text-sm text-muted-foreground">
             <Checkbox defaultChecked /> Remember me for 30 days
           </label>
-          <Button variant="hero" size="lg" className="w-full" disabled={loading} onClick={() => { setLoading(true); setTimeout(() => (window.location.href = "/dashboard"), 900); }}>
+          <Button variant="hero" size="lg" className="w-full" disabled={loading} onClick={handleLogin}>
             {loading ? <><Loader2 className="h-4 w-4 animate-spin" /> Signing in…</> : "Sign in"}
           </Button>
         </TabsContent>

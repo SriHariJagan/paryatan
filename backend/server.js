@@ -1,6 +1,7 @@
 import cors from "cors";
 import express from "express";
 import "dotenv/config";
+import { supabase } from "./supabase.js";
 import {
   getAdminCollection,
   getBlogBySlug,
@@ -16,6 +17,98 @@ const port = Number(process.env.PORT ?? 4000);
 
 app.use(cors());
 app.use(express.json());
+
+/* ─────────────── AUTH MIDDLEWARE ─────────────── */
+
+function getToken(req) {
+  const header = req.headers.authorization;
+  if (!header?.startsWith("Bearer ")) return null;
+  return header.slice(7);
+}
+
+async function requireAuth(req, res, next) {
+  const token = getToken(req);
+  if (!token) {
+    return res.status(401).json({ message: "Authentication required" });
+  }
+  const { data, error } = await supabase.auth.getUser(token);
+  if (error || !data?.user) {
+    return res.status(401).json({ message: "Invalid or expired token" });
+  }
+  req.user = data.user;
+  next();
+}
+
+async function requireAdmin(req, res, next) {
+  await requireAuth(req, res, async () => {
+    const user = req.user;
+    const role =
+      user.app_metadata?.role ??
+      user.user_metadata?.role;
+    if (role !== "Admin") {
+      return res.status(403).json({ message: "Admin access required" });
+    }
+    next();
+  });
+}
+
+/* ─────────────── AUTH ROUTES ─────────────── */
+
+app.post("/api/auth/login", async (req, res) => {
+  try {
+    const { email, password } = req.body;
+    if (!email || !password) {
+      return res.status(400).json({ message: "Email and password are required" });
+    }
+    const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error) {
+      return res.status(401).json({ message: "Invalid credentials" });
+    }
+    const user = data.user;
+    const role =
+      user.app_metadata?.role ??
+      user.user_metadata?.role ??
+      null;
+    res.json({
+      user: {
+        id: user.id,
+        email: user.email,
+        role,
+      },
+      access_token: data.session.access_token,
+      refresh_token: data.session.refresh_token,
+    });
+  } catch (error) {
+    handleError(res, error);
+  }
+});
+
+app.get("/api/auth/me", requireAuth, async (req, res) => {
+  try {
+    const user = req.user;
+    const role =
+      user.app_metadata?.role ??
+      user.user_metadata?.role ??
+      null;
+    res.json({
+      user: {
+        id: user.id,
+        email: user.email,
+        role,
+      },
+    });
+  } catch (error) {
+    handleError(res, error);
+  }
+});
+
+app.post("/api/auth/logout", async (_req, res) => {
+  const { error } = await supabase.auth.signOut();
+  if (error) {
+    return res.status(500).json({ message: "Logout failed" });
+  }
+  res.json({ ok: true });
+});
 
 const routes = [
   "/about",
@@ -135,7 +228,7 @@ app.get("/api/blogs/:slug", async (req, res) => {
   }
 });
 
-app.get("/api/admin/:collection", async (req, res) => {
+app.get("/api/admin/:collection", requireAdmin, async (req, res) => {
   try {
     const collection = await getAdminCollection(req.params.collection);
     if (!collection) return res.status(404).json({ message: "Collection not found" });

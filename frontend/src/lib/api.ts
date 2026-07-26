@@ -12,8 +12,13 @@ export async function getBackendRoutes() {
   return response.json() as Promise<{ count: number; routes: BackendRoute[] }>;
 }
 
-async function getJson<T>(url: string) {
-  const response = await fetch(url);
+function authHeaders(): Record<string, string> {
+  const token = localStorage.getItem("pb_access_token");
+  return token ? { Authorization: `Bearer ${token}` } : {};
+}
+
+async function getJson<T>(url: string, headers?: Record<string, string>) {
+  const response = await fetch(url, { headers: { ...headers } });
   if (!response.ok) {
     throw new Error(`${url} failed: ${response.status}`);
   }
@@ -63,4 +68,4 @@ export const getDestination = (slug: string) =>
 export const getBlogs = () => getJson<BlogRecord[]>("/api/blogs");
 export const getBlog = (slug: string) => getJson<BlogRecord>(`/api/blogs/${slug}`);
 export const getAdminCollection = <T>(collection: string) =>
-  getJson<T[]>(`/api/admin/${collection}`);
+  getJson<T[]>(`/api/admin/${collection}`, authHeaders());
