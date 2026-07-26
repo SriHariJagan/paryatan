@@ -226,6 +226,19 @@
     oklch(0.18 0.05 264 / 0.35) 45%,
     oklch(0.18 0.05 264 / 0.08) 100%
   );
+  --gradient-temple-scrim: linear-gradient(
+    to top,
+    oklch(0.12 0.04 264 / 0.92) 0%,
+    oklch(0.12 0.04 264 / 0.55) 30%,
+    oklch(0.12 0.04 264 / 0.25) 55%,
+    oklch(0.12 0.04 264 / 0.08) 100%
+  );
+  --gradient-auth-overlay: linear-gradient(
+    135deg,
+    oklch(0.12 0.04 264 / 0.88) 0%,
+    oklch(0.12 0.04 264 / 0.55) 50%,
+    oklch(0.12 0.04 264 / 0.30) 100%
+  );
 
   /* ── Motion ── */
   --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
@@ -363,6 +376,14 @@
   background-image: var(--gradient-hero-scrim);
 }
 
+@utility temple-scrim {
+  background-image: var(--gradient-temple-scrim);
+}
+
+@utility auth-overlay {
+  background-image: var(--gradient-auth-overlay);
+}
+
 @utility bg-gradient-royal {
   background-image: var(--gradient-royal);
 }
@@ -404,5 +425,14 @@
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes hero-zoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08);
   }
 }

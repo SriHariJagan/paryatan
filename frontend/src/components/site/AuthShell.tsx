@@ -1,7 +1,7 @@
 ﻿import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { Compass, ShieldCheck } from "lucide-react";
-import heroTaj from "@/assets/hero-taj.jpg";
+import authTemple from "@/assets/auth-temple.jpg";
 
 interface AuthShellProps {
   title: string;
@@ -14,8 +14,10 @@ export function AuthShell({ title, subtitle, children, footer }: AuthShellProps)
   return (
     <div className="grid min-h-dvh lg:grid-cols-[1.05fr_1fr]">
       <aside className="relative isolate hidden overflow-hidden bg-charcoal text-primary-foreground lg:block">
-        <img src={heroTaj} alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover opacity-75" />
-        <div className="hero-scrim absolute inset-0" aria-hidden />
+        <div className="absolute inset-0 scale-110 animate-[hero-zoom_20s_ease-out_forwards]">
+          <img src={authTemple} alt="" aria-hidden className="h-full w-full object-cover" />
+        </div>
+        <div className="auth-overlay absolute inset-0" aria-hidden />
         <div className="relative z-10 flex h-full flex-col justify-between p-12">
           <Link to="/" className="flex items-center gap-2.5">
             <span className="grid h-10 w-10 place-items-center rounded-md bg-gradient-sunset text-accent-foreground shadow-sm">
@@ -24,7 +26,7 @@ export function AuthShell({ title, subtitle, children, footer }: AuthShellProps)
             <span className="font-display text-base font-semibold">Paryatan Bharati</span>
           </Link>
           <div>
-            <p className="text-overline text-sunset-200">Incredible India, Digitally</p>
+            <p className="text-overline text-sunset-300">Incredible India, Digitally</p>
             <h2 className="text-hero mt-3 max-w-md">Your passport to India's stories.</h2>
             <p className="mt-3 max-w-md text-primary-foreground/80">
               Verified heritage, government partnerships, AI-guided itineraries — one trusted account across every journey.

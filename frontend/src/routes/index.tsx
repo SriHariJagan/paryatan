@@ -35,6 +35,7 @@ import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 
 import heroTaj from "@/assets/hero-taj.jpg";
+import heroTemple from "@/assets/hero-temple.jpg";
 import destKerala from "@/assets/dest-kerala.jpg";
 import destLadakh from "@/assets/dest-ladakh.jpg";
 import destTemple from "@/assets/dest-temple.jpg";
@@ -81,30 +82,32 @@ function Home() {
 function Hero() {
   return (
     <section className="relative -mt-[72px]">
-      <div className="relative h-[720px] overflow-hidden md:h-[820px]">
-        <img
-          src={heroTaj}
-          alt="Taj Mahal at golden-hour sunrise over the Yamuna river"
-          width={1920}
-          height={1088}
-          className="h-full w-full object-cover"
-        />
-        <div className="hero-scrim absolute inset-0" />
+      <div className="relative h-[600px] overflow-hidden md:h-[700px] lg:h-[820px]">
+        <div className="absolute inset-0 scale-110 animate-[hero-zoom_20s_ease-out_forwards]">
+          <img
+            src={heroTemple}
+            alt="Grand Hindu temple gopuram against golden sky"
+            width={1920}
+            height={1088}
+            className="h-full w-full object-cover"
+          />
+        </div>
+        <div className="temple-scrim absolute inset-0" />
         <div className="absolute inset-0 flex items-center">
           <div className="mx-auto w-full max-w-7xl px-4 pt-24 sm:px-6 lg:px-8">
-            <p className="text-overline animate-fade-up text-sunset-200">
+            <p className="text-overline animate-fade-up text-sunset-300 [animation-delay:200ms]">
               India's Digital Tourism Ecosystem
             </p>
-            <h1 className="text-display animate-fade-up mt-4 max-w-3xl text-primary-foreground">
+            <h1 className="text-display animate-fade-up mt-4 max-w-3xl text-primary-foreground [animation-delay:400ms]">
               Discover India,
               <br />
               one story at a time.
             </h1>
-            <p className="text-body-lg animate-fade-up mt-5 max-w-xl text-primary-foreground/85">
+            <p className="text-body-lg animate-fade-up mt-5 max-w-xl text-primary-foreground/85 [animation-delay:600ms]">
               Heritage, culture, adventure and food — planned intelligently, booked with trust,
               and told with the depth India deserves.
             </p>
-            <div className="animate-fade-up mt-8 flex flex-wrap gap-3">
+            <div className="animate-fade-up mt-8 flex flex-wrap gap-3 [animation-delay:800ms]">
               <Button variant="hero" size="xl">
                 Explore India
               </Button>
@@ -122,7 +125,7 @@ function Hero() {
 
       {/* Floating search card */}
       <div className="relative z-10 mx-auto -mt-24 max-w-6xl px-4 sm:-mt-28 sm:px-6 lg:px-8">
-        <div className="surface-card animate-fade-up p-4 shadow-xl md:p-6">
+        <div className="surface-card animate-fade-up p-4 shadow-xl backdrop-blur-sm md:p-6 [animation-delay:1s]">
           <div className="grid gap-3 md:grid-cols-[1.4fr_1fr_1fr_1fr_1fr_auto]">
             <SearchField icon={MapPin} label="Destination" placeholder="Where to?" />
             <SearchField icon={CalendarDays} label="Travel Dates" placeholder="Add dates" />
