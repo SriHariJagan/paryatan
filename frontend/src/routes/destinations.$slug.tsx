@@ -205,7 +205,7 @@ function DestinationDetailsPage() {
                 {[
                   { q: "Do I need to pre-book tickets?", a: "Yes — online tickets skip long queues." },
                   { q: "Is it wheelchair accessible?", a: "Yes, ramps and assistance are available." },
-                  { q: "Are guides certified?", a: "Book only Ministry-approved guides via Paryatanam." },
+                  { q: "Are guides certified?", a: "Book only Ministry-approved guides via Paryatanam Bharati." },
                 ].map((f, i) => (
                   <AccordionItem key={i} value={`f${i}`}>
                     <AccordionTrigger className="text-left">{f.q}</AccordionTrigger>

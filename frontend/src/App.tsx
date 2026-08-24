@@ -1,4 +1,5 @@
 import { Link, Route as RouterRoute, Routes } from "react-router-dom";
+import { ScrollToTop } from "@/components/ScrollToTop";
 import { useQuery } from "@tanstack/react-query";
 
 import { getBackendRoutes } from "./lib/api";
@@ -166,7 +167,9 @@ export default function App() {
   });
 
   return (
-    <Routes>
+    <>
+      <ScrollToTop />
+      <Routes>
       <RouterRoute path="/" element={<Home />} />
       <RouterRoute path="/about" element={<About />} />
       <RouterRoute path="/admin" element={<Admin />}>
@@ -245,8 +248,9 @@ export default function App() {
       <RouterRoute path="/trips/:id" element={<TripDetails />} />
       <RouterRoute path="/welcome" element={<Welcome />} />
       <RouterRoute path="/wishlist" element={<Wishlist />} />
-      <RouterRoute path="*" element={<NotFound />} />
-    </Routes>
+<RouterRoute path="*" element={<NotFound />} />
+      </Routes>
+    </>
   );
 }
 

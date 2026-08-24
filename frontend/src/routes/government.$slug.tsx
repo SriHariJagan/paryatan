@@ -29,7 +29,7 @@ function SchemeDetail() {
       <section className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1fr_320px] lg:px-8">
         <div className="space-y-10">
           <Block title="Overview">
-            <p>The <strong>{scheme.title}</strong> is a flagship initiative by the {scheme.ministry} that funds infrastructure, capacity building and promotion for eligible partners across India. Applicants receive dedicated case managers and access to the Paryatanam e-filing workflow.</p>
+            <p>The <strong>{scheme.title}</strong> is a flagship initiative by the {scheme.ministry} that funds infrastructure, capacity building and promotion for eligible partners across India. Applicants receive dedicated case managers and access to the Paryatanam Bharati e-filing workflow.</p>
           </Block>
           <Block title="Eligibility">
             <ul className="space-y-2">
@@ -47,7 +47,7 @@ function SchemeDetail() {
           </Block>
           <Block title="Application process">
             <ol className="relative space-y-6 border-l-2 border-border pl-6">
-              {["Register on the Paryatanam e-portal", "Upload the DPR and financial statements", "Schedule the technical inspection", "Sanction letter issued in 45 days", "Milestone-based disbursement"].map((t, i) => (
+              {["Register on the Paryatanam Bharati e-portal", "Upload the DPR and financial statements", "Schedule the technical inspection", "Sanction letter issued in 45 days", "Milestone-based disbursement"].map((t, i) => (
                 <li key={t} className="relative">
                   <span className="absolute -left-[27px] top-0 grid h-5 w-5 place-items-center rounded-full bg-primary text-[10px] font-bold text-primary-foreground">{i + 1}</span>
                   <p className="font-medium">{t}</p>
@@ -66,7 +66,7 @@ function SchemeDetail() {
             <div className="divide-y divide-border rounded-xl border border-border">
               {[
                 ["Is co-funding required?", "Yes, matching contribution ranges from 10–30% depending on state."],
-                ["How is progress monitored?", "Third-party quarterly audits plus Paryatanam dashboard reporting."],
+                ["How is progress monitored?", "Third-party quarterly audits plus Paryatanam Bharati dashboard reporting."],
                 ["Can NGOs apply?", "Registered NGOs with 5+ years of tourism-focused work are eligible under Focus categories."],
               ].map(([q, a]) => (
                 <details key={q} className="group p-4">

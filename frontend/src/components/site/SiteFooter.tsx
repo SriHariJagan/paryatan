@@ -26,7 +26,7 @@ export function SiteFooter() {
               <span className="grid h-10 w-10 place-items-center rounded-md bg-gradient-sunset shadow-sm">
                 <Compass className="h-5 w-5" />
               </span>
-              <span className="font-display text-lg font-semibold">Paryatanam</span>
+              <span className="font-display text-lg font-semibold">Paryatanam Bharati</span>
             </div>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-primary-foreground/70">
               India's digital tourism ecosystem — uniting culture, heritage, education, adventure
@@ -89,7 +89,7 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-12 flex flex-col justify-between gap-4 border-t border-primary-foreground/10 pt-6 text-xs text-primary-foreground/50 md:flex-row md:items-center">
-          <p>© {new Date().getFullYear()} Paryatanam. Celebrating Incredible India.</p>
+          <p>© {new Date().getFullYear()} Paryatanam Bharati. Celebrating Incredible India.</p>
           <div className="flex flex-wrap gap-x-6 gap-y-2">
             <a href="#" className="hover:text-accent">Privacy Policy</a>
             <a href="#" className="hover:text-accent">Terms of Service</a>

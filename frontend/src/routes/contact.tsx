@@ -77,7 +77,7 @@ function ContactPage() {
               <div>
                 <p className="text-h4">Verified operators</p>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  Every listed operator on Paryatanam is vetted by state tourism boards.
+                  Every listed operator on Paryatanam Bharati is vetted by state tourism boards.
                 </p>
               </div>
             </div>

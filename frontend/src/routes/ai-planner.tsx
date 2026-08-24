@@ -80,7 +80,7 @@ function AiPlannerLanding() {
                 <Bot className="h-4 w-4" />
               </span>
               <div>
-                <p className="text-sm font-semibold">Paryatanam AI</p>
+                <p className="text-sm font-semibold">Paryatanam Bharati AI</p>
                 <p className="text-xs text-muted-foreground">Live · trained on Indian tourism</p>
               </div>
             </div>

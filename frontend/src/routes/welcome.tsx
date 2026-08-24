@@ -17,7 +17,7 @@ function Welcome() {
         <div className="mt-6 grid h-16 w-16 place-items-center rounded-lg bg-gradient-sunset text-accent-foreground shadow-lg animate-fade-up">
           <Compass className="h-8 w-8" />
         </div>
-        <h1 className="text-display mt-6 animate-fade-up">Paryatanam</h1>
+        <h1 className="text-display mt-6 animate-fade-up">Paryatanam Bharati</h1>
         <p className="text-body-lg mt-4 max-w-xl text-primary-foreground/85 animate-fade-up">
           Discover heritage, plan with AI, and travel with trusted partners across all 28 states of India.
         </p>

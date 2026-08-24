@@ -100,7 +100,7 @@ function DesignSystem() {
       <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <header className="border-b border-border py-14">
           <p className="text-overline text-accent">Foundation</p>
-          <h1 className="text-hero mt-3 text-foreground">Paryatanam Design System</h1>
+          <h1 className="text-hero mt-3 text-foreground">Paryatanam Bharati Design System</h1>
           <p className="text-body-lg mt-4 max-w-2xl text-muted-foreground">
             The single source of truth for every screen. Colors, typography, spacing, elevation and
             components below are the only building blocks allowed across the product.

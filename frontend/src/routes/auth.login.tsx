@@ -46,7 +46,7 @@ function LoginPage() {
       subtitle="Sign in to continue planning your next Indian journey."
       footer={
         <>
-          New to Paryatanam?{" "}
+          New to Paryatanam Bharati?{" "}
           <Link to="/auth/signup" className="font-medium text-primary hover:underline">Create an account</Link>
         </>
       }

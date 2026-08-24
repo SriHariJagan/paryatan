@@ -45,7 +45,7 @@ export function DashboardShell({ title, subtitle, children }: { title: string; s
                 <Compass className="h-4.5 w-4.5" />
               </span>
               <span>
-                <span className="block font-display text-sm font-semibold leading-tight">Paryatanam</span>
+                <span className="block font-display text-sm font-semibold leading-tight">Paryatanam Bharati</span>
                 <span className="text-overline block text-[10px] text-muted-foreground">My workspace</span>
               </span>
             </Link>

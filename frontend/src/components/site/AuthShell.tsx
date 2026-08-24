@@ -23,7 +23,7 @@ export function AuthShell({ title, subtitle, children, footer }: AuthShellProps)
             <span className="grid h-10 w-10 place-items-center rounded-md bg-gradient-sunset text-accent-foreground shadow-sm">
               <Compass className="h-5 w-5" />
             </span>
-            <span className="font-display text-base font-semibold">Paryatanam</span>
+            <span className="font-display text-base font-semibold">Paryatanam Bharati</span>
           </Link>
           <div>
             <p className="text-overline text-sunset-300">Incredible India, Digitally</p>
@@ -45,7 +45,7 @@ export function AuthShell({ title, subtitle, children, footer }: AuthShellProps)
       <section className="flex flex-col justify-center bg-background px-4 py-10 sm:px-10">
         <div className="mx-auto w-full max-w-md">
           <Link to="/" className="mb-8 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary lg:hidden">
-            <Compass className="h-4 w-4" /> Paryatanam
+            <Compass className="h-4 w-4" /> Paryatanam Bharati
           </Link>
           <h1 className="text-h1 font-display">{title}</h1>
           {subtitle && <p className="mt-2 text-muted-foreground">{subtitle}</p>}

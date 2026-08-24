@@ -31,7 +31,7 @@ function SearchPage() {
     <PageShell>
       <PageHero
         eyebrow="Universal Search"
-        title="Find anything on Paryatanam"
+        title="Find anything on Paryatanam Bharati"
         description="One search across destinations, packages, blogs, training courses and government schemes."
       >
         <div className="surface-card flex items-center gap-2 rounded-xl p-2">
