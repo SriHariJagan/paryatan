@@ -68,7 +68,7 @@ function Processing() {
         <div className="relative mx-auto flex min-h-[calc(100vh-160px)] max-w-3xl flex-col justify-center px-4 py-16 sm:px-6 lg:px-8">
           <div className="animate-fade-in">
             <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs backdrop-blur">
-              <Sparkles className="h-3.5 w-3.5 text-accent" /> Paryatan AI is thinking
+              <Sparkles className="h-3.5 w-3.5 text-accent" /> Paryatanam AI is thinking
             </span>
             <h1 className="text-hero mt-4">Crafting a trip made just for you.</h1>
             <p className="mt-3 text-primary-foreground/80">Usually takes 15–30 seconds.</p>

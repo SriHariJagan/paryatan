@@ -92,7 +92,7 @@ export function SiteHeader({ transparentOnTop = false }: SiteHeaderProps) {
                 transparent ? "text-primary-foreground" : "text-foreground",
               )}
             >
-              Paryatan Bharati
+              Paryatanam
             </span>
             <span
               className={cn(
@@ -178,7 +178,7 @@ export function SiteHeader({ transparentOnTop = false }: SiteHeaderProps) {
             </SheetTrigger>
             <SheetContent side="right">
               <SheetHeader>
-                <SheetTitle className="font-display">Paryatan Bharati</SheetTitle>
+                <SheetTitle className="font-display">Paryatanam</SheetTitle>
               </SheetHeader>
               <nav className="mt-6 flex flex-col gap-1 px-4" aria-label="Mobile">
                 {mobileNavLinks.map((l) => (

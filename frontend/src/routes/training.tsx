@@ -23,7 +23,7 @@ function TrainingCenter() {
   return (
     <PageShell>
       <PageHero
-        eyebrow="Paryatan Academy"
+        eyebrow="Paryatanam Academy"
         title="Learn, earn certificates, travel responsibly."
         description="Free micro-courses, quizzes and expert-led videos on Indian culture, heritage guiding, safety and sustainability."
         crumbs={[{ label: "Home", to: "/" }, { label: "Training" }]}

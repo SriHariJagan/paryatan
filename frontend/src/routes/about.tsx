@@ -14,7 +14,7 @@ function AboutPage() {
       <PageHero
         eyebrow="About us"
         title="Building the digital front door to Bharat's tourism"
-        description="Paryatan Bharati brings destinations, government schemes, heritage, education and payments into a single, trusted experience for every traveller."
+        description="Paryatanam brings destinations, government schemes, heritage, education and payments into a single, trusted experience for every traveller."
         image={destRaj}
         crumbs={[{ label: "Home", to: "/" }, { label: "About" }]}
       />
@@ -90,7 +90,7 @@ function AboutPage() {
           <h2 className="text-h1">Government collaboration</h2>
           <p className="mt-3 max-w-2xl text-primary-foreground/75">
             Built in partnership with the Ministry of Tourism, state tourism boards and the ASI —
-            every operator and guide on Paryatan Bharati is verified.
+            every operator and guide on Paryatanam is verified.
           </p>
           <div className="mt-8 grid gap-4 sm:grid-cols-3 lg:grid-cols-6">
             {["Ministry of Tourism", "ASI", "Indian Railways", "IRCTC", "Incredible India", "Dekho Apna Desh"].map((p) => (

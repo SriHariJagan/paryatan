@@ -30,7 +30,7 @@ function Certificates() {
                   <Award className="h-8 w-8 text-accent" />
                   <Badge className="bg-white/15 text-primary-foreground hover:bg-white/15 backdrop-blur">{c.type}</Badge>
                 </div>
-                <p className="text-overline mt-6 text-sunset-200">Paryatan Bharati Academy</p>
+                <p className="text-overline mt-6 text-sunset-200">Paryatanam Academy</p>
                 <h3 className="text-h3 mt-1 max-w-[16rem]">{c.t}</h3>
                 <p className="mt-4 text-sm text-primary-foreground/85">{c.d}</p>
               </div>

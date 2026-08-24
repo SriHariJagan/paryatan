@@ -98,10 +98,12 @@ function Hero() {
             <p className="text-overline animate-fade-up text-sunset-300 [animation-delay:200ms]">
               India's Digital Tourism Ecosystem
             </p>
-            <h1 className="text-display animate-fade-up mt-4 max-w-3xl text-primary-foreground [animation-delay:400ms]">
-              Discover India,
+            <h1 className="text-display animate-fade-up mt-4 max-w-3xl [animation-delay:400ms]">
+              <span className="bg-gradient-to-r from-primary-foreground via-sunset-300 to-emerald-300 bg-clip-text text-transparent">
+                Discover exotic heritage,
+              </span>
               <br />
-              one story at a time.
+              <span className="text-primary-foreground/90 font-medium">one story at a time.</span>
             </h1>
             <p className="text-body-lg animate-fade-up mt-5 max-w-xl text-primary-foreground/85 [animation-delay:600ms]">
               Heritage, culture, adventure and food — planned intelligently, booked with trust,

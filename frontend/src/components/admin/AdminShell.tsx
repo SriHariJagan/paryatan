@@ -136,7 +136,7 @@ export function AdminShell({
             </span>
             {!collapsed && (
               <div className="min-w-0">
-                <div className="truncate font-display text-sm font-semibold leading-tight">Paryatan Bharati</div>
+                <div className="truncate font-display text-sm font-semibold leading-tight">Paryatanam</div>
                 <div className="text-overline text-[10px] text-muted-foreground">Admin Console</div>
               </div>
             )}

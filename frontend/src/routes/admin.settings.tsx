@@ -56,10 +56,10 @@ function SettingsPage() {
         <div className="space-y-5">
           <section className="surface-card p-6">
             <div className="text-h4 font-display">Website settings</div>
-            <p className="text-sm text-muted-foreground">Public identity of Paryatan Bharati.</p>
+            <p className="text-sm text-muted-foreground">Public identity of Paryatanam.</p>
             <Separator className="my-5" />
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              <Field label="Brand name"><Input defaultValue="Paryatan Bharati" /></Field>
+              <Field label="Brand name"><Input defaultValue="Paryatanam" /></Field>
               <Field label="Tagline"><Input defaultValue="Incredible India, Digitally" /></Field>
               <Field label="Primary domain"><Input defaultValue="paryatanbharati.in" /></Field>
               <Field label="Support email"><Input defaultValue="support@paryatanbharati.in" /></Field>

@@ -1,14 +1,14 @@
 ﻿import { Link } from "react-router-dom";
 import { ArrowRight, Compass, ShieldCheck, Sparkles, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import heroTaj from "@/assets/hero-taj.jpg";
+import homeHero from "@/assets/hero-temple.jpg";
 
 export const Route = { component: Welcome };
 
 function Welcome() {
   return (
     <div className="relative isolate min-h-dvh overflow-hidden bg-charcoal text-primary-foreground">
-      <img src={heroTaj} alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover opacity-70" />
+      <img src={homeHero} alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover opacity-70" />
       <div className="hero-scrim absolute inset-0" aria-hidden />
       <div className="relative z-10 mx-auto flex min-h-dvh max-w-3xl flex-col items-center justify-center px-6 py-16 text-center">
         <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs backdrop-blur animate-fade-up">
@@ -17,7 +17,7 @@ function Welcome() {
         <div className="mt-6 grid h-16 w-16 place-items-center rounded-lg bg-gradient-sunset text-accent-foreground shadow-lg animate-fade-up">
           <Compass className="h-8 w-8" />
         </div>
-        <h1 className="text-display mt-6 animate-fade-up">Paryatan Bharati</h1>
+        <h1 className="text-display mt-6 animate-fade-up">Paryatanam</h1>
         <p className="text-body-lg mt-4 max-w-xl text-primary-foreground/85 animate-fade-up">
           Discover heritage, plan with AI, and travel with trusted partners across all 28 states of India.
         </p>

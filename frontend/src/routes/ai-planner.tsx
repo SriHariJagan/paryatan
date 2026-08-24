@@ -16,6 +16,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import heroTaj from "@/assets/hero-taj.jpg";
+import aiPlannerHero from "@/assets/aiPlannerHero.png";
 import destKerala from "@/assets/dest-kerala.jpg";
 import destLadakh from "@/assets/dest-ladakh.jpg";
 import destRaj from "@/assets/dest-rajasthan.jpg";
@@ -43,7 +44,7 @@ function AiPlannerLanding() {
     <PageShell>
       {/* Hero */}
       <section className="relative isolate overflow-hidden bg-charcoal text-primary-foreground">
-        <img src={heroTaj} alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover" />
+        <img src={aiPlannerHero} alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover" />
         <div className="hero-scrim absolute inset-0" aria-hidden />
         <div className="relative mx-auto grid max-w-7xl gap-10 px-4 py-20 sm:px-6 sm:py-24 lg:grid-cols-[1.15fr_1fr] lg:px-8 lg:py-28">
           <div>
@@ -79,7 +80,7 @@ function AiPlannerLanding() {
                 <Bot className="h-4 w-4" />
               </span>
               <div>
-                <p className="text-sm font-semibold">Paryatan AI</p>
+                <p className="text-sm font-semibold">Paryatanam AI</p>
                 <p className="text-xs text-muted-foreground">Live · trained on Indian tourism</p>
               </div>
             </div>
